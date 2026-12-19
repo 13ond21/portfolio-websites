@@ -289,6 +289,22 @@ def app(**kw):
         support_days=90,
         play_answers=[],
         not_stored="",
+        # Per-app wording overrides. Every default below reproduces the existing output, so
+        # an app only changes when its own APPS entry sets one of these.
+        consent_note=None,          # replaces the shared UMP consent paragraph
+        analytics_optin=None,       # replaces the shared "app reports ..." analytics intro
+        access_intro=None,          # replaces the "complete list" intro of "What the app can access"
+        access_tail=None,           # replaces the closing sentence of "What the app can access"
+        build_scope_note="It describes the build that is on Google Play now.",
+        changes_scope_note="it describes the build that was on Google Play on that date.",
+        extra_privacy_sections=[],  # [(anchor, heading, [html, ...])] appended after analytics
+        deletion_promise=True,      # False: no "deletion requests within N days" sentence
+        email_no_account=False,     # True: delete-data email block written for a no-account app
+        support_row=None,           # replaces the default "Support email ... up to N days" row
+        analytics_row=None,         # replaces the default "Analytics and crash reports" row
+        ads_row=None,               # replaces the default "Advertising data" row
+        no_accounts=False,          # True: qualify generic "your account" terms wording
+        play_intro=None,            # replaces the shared Play Data safety intro paragraph
     )
     d.update(kw)
     return d
@@ -424,15 +440,29 @@ APPS = [
         theme="#0284c7",
         favicon="assets/app-icon-512.png",
         footer_note="Audio routing tool — you control the volume and the output device.",
+        policy_date="19 December 2026",
+        build_scope_note="It describes version 2.6.12 (51) of the app.",
+        changes_scope_note="it describes version 2.6.12 (51) of the app.",
         cloud=CLOUD_GATED_OFF,
         cloud_note=CLOUD_OFF_NOTE,
-        services=["Microphone", "Bluetooth", "Foreground service"],
+        services=[
+            "Microphone (<code>RECORD_AUDIO</code>) — used only while a broadcast is live.",
+            "Bluetooth and nearby devices (<code>BLUETOOTH</code> and <code>BLUETOOTH_ADMIN</code> on Android 11 and earlier; <code>BLUETOOTH_CONNECT</code> on Android 12 and later) — to find and route to your speakers.",
+            "Notifications (<code>POST_NOTIFICATIONS</code>) — for the ongoing broadcast notification and, if you turn them on, app announcements.",
+            "Foreground service (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MICROPHONE</code>) — keeps a broadcast running while you use another app or lock the screen.",
+            "Internet access (<code>INTERNET</code>) — for ads on the free tier, Google Play billing, and the optional Firebase features described in this policy when you enable them.",
+            "Audio settings (<code>MODIFY_AUDIO_SETTINGS</code>) and wake lock (<code>WAKE_LOCK</code>) — to route and process audio and to keep it running while the screen is off.",
+            "Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>) — read by Google AdMob on the free tier.",
+            "Google Play billing (<code>com.android.vending.BILLING</code>) — for the optional Premium purchase.",
+        ],
+        access_intro="The app asks Android for the permissions the published build declares. The user-facing permissions are listed here so you can match them to the Android prompts you see:",
+        access_tail="Permissions are requested only when the feature that needs them is used: the microphone while a broadcast is live, Bluetooth for routing to your speakers, and notifications when a broadcast starts (and for announcements if you turn them on). Internet access is used for ads on the free tier, Google Play billing, and the optional Firebase features described in this policy when you enable them. The app's Google libraries also declare supporting permissions that do not prompt you (network state, install-referrer, ads-services and internal receiver permissions).",
         collected=[
             "**Microphone audio.** Audio is routed in real time from your microphone to the output you choose so that you can sing, speak or amplify. The app does not record your audio, does not save an audio file and does not upload audio anywhere. All processing happens live on your device.",
             "**Bluetooth devices.** Paired device names and identifiers are read so you can choose which microphone or speaker to use. On Android 12 and later this needs the <em>Nearby devices</em> permission; without it Bluetooth audio routing cannot work.",
             "**Saved presets.** The names and values of the microphone and effect setups you create &mdash; input, output, gain, echo, reverb, pitch and equaliser settings.",
-            "**Diagnostics and analytics** described in the analytics section below.",
-            "**Advertising data** processed by Google AdMob on the free tier.",
+            "**Diagnostics and analytics** described in the analytics section below &mdash; collected only if you turn on the <strong>Analytics and crash reports</strong> switch.",
+            "**Advertising data** processed by Google AdMob on the free tier (see the advertising section).",
             "**Correspondence** you send to support.",
         ],
         on_device=[
@@ -440,25 +470,38 @@ APPS = [
             "The last device you connected and your audio routing choices.",
             "App preferences such as theme, keep-screen-awake and default input.",
             "The locally cached entitlement for this install.",
+            "Your privacy choices: the Analytics and crash reports switch, the App announcements switch, and a local record of whether announcements were enabled on this device.",
         ],
         ads="""
       The free tier shows banner and interstitial advertising served by
-      <strong>Google AdMob</strong>, with consent collected through
-      <strong>Google's User Messaging Platform</strong> (UMP) where the law requires it. Google and
-      its partners may process your advertising ID, IP address and device information to serve and
-      measure ads. Advertising has no access to your audio, your presets or your Bluetooth
-      connections.
+      <strong>Google AdMob</strong>. Before any ad is requested, the app asks Google's
+      <strong>User Messaging Platform</strong> (UMP) whether ads may be requested, and an ad is
+      requested only when UMP reports that consent has been obtained or is not required in your
+      region. Google and its partners may process your advertising ID, IP address and device
+      information to serve and measure ads. Advertising has no access to your audio, your presets
+      or your Bluetooth connections.
     """,
         consent=True,
-        analytics=FB_FULL,
-        analytics_note="""
-      We use Google Analytics for Firebase to understand which features are used, Crashlytics to
-      receive crash and error reports, Performance Monitoring for startup and responsiveness, Remote
-      Config to change feature switches without an app update, and Cloud Messaging to send push
-      notifications if you allow them. Analytics events describe app behaviour (for example
-      &ldquo;preset saved&rdquo;); they never include your audio, and they do not identify you by
-      name. You can turn notifications off in Android settings at any time.
+        consent_note="""<p>If you refuse consent, if the consent check fails or times out, or if you withdraw consent, <strong>no ad is requested</strong>. Where UMP reports that a privacy-options entry point is required, <em>Settings &rarr; Privacy settings &rarr; Ad privacy settings</em> reopens Google's consent form, and the advertising status line there shows what UMP currently reports for ads, or that Premium is active.</p><p><strong>Premium subscribers see no ads.</strong> For them the app makes no ad request and does not call <code>MobileAds.initialize()</code> itself. The Google Mobile Ads SDK is still started by its own Android platform component (<code>MobileAdsInitProvider</code>) when the app process starts, for every user; that is the SDK's standard bootstrap and does not by itself request an ad.</p>""",
+        analytics=[FB_GA, FB_CRASH, FB_PERF],
+        analytics_optin="""
+      These Firebase services are <strong>optional and off by default</strong>. PA Mic sends usage,
+      crash and performance information to Firebase only if you turn on <strong>Analytics and crash
+      reports</strong> in <em>Settings &rarr; Privacy settings</em>. The switch is off when you
+      install the app, and the app works fully with it off.
     """,
+        analytics_note="""<p>Turning <strong>Analytics and crash reports</strong> off stops future collection immediately; it does not delete reports that have already been sent to Firebase, which Google keeps under its own retention schedule.</p><p><strong>Firebase Remote Config</strong> is fetched only while the Analytics and crash reports switch is on. No Remote Config value is used by any feature of the app today; if a feature starts to use one, this policy will be updated and a separate choice will be requested.</p>""",
+        extra_privacy_sections=[
+            (
+                "announcements",
+                "App announcements",
+                [
+                    "**App announcements** is a separate switch in <em>Settings &rarr; Privacy settings</em>, off by default and independent of advertising consent and of the Analytics and crash reports switch. Only if you turn it on does the app register with <strong>Firebase Cloud Messaging</strong>, obtain a messaging token and subscribe to an app-wide topic (<code>all_users</code>) that we use to send occasional announcements, for example a new feature or an important notice.",
+                    "Turning the switch off unsubscribes the device from the topic and deletes the messaging token. If that cleanup cannot be completed (for example while offline), the app keeps a local record of the registration and retries on the next launch. On a fresh installation where you never turn announcements on, the app makes no Firebase Cloud Messaging request at all; if you installed an earlier version before this setting existed, it may have registered for announcements automatically, and switching announcements on and then off removes that registration.",
+                    "The ongoing \"microphone live\" notification is created locally by the app and does not use Firebase Cloud Messaging. You can turn notifications off for the app in Android settings at any time.",
+                ],
+            ),
+        ],
         monetisation="""
       Bluetooth Mic is free to download and supported by advertising. An optional premium unlock is
       sold through Google Play Billing.
@@ -473,9 +516,15 @@ APPS = [
       price written anywhere else.
     """,
         ads_terms="""
-      The free version contains banner and interstitial advertising served by Google AdMob. Buying
-      premium removes advertising. Advertising consent is collected through Google's User Messaging
-      Platform where the law requires it.
+      The free version contains banner and interstitial advertising served by Google AdMob.
+      Interstitials are shown only at natural transitions &mdash; when a broadcast you started stops,
+      or when you leave the settings panel &mdash; and never while a broadcast is live. Before any ad
+      is requested the app asks Google's User Messaging Platform (UMP) whether ads may be requested;
+      if you refuse consent, if the consent check fails or times out, or if you withdraw consent, no
+      ad is requested. Buying Premium removes advertising: for a Premium subscriber the app makes no
+      ad request and does not call <code>MobileAds.initialize()</code> itself (the Google Mobile Ads
+      SDK is still started by its own Android platform component when the app process starts, which
+      makes no ad request).
     """,
         disclaimers=[
             "**Your audio is not recorded.** The app routes audio in real time; it does not record, store or upload it. You are responsible for what you transmit or amplify, and for having the permission of anyone whose voice is picked up.",
@@ -486,10 +535,36 @@ APPS = [
         not_stored="""
       We do not sell your data. Audio is <strong>never recorded and never uploaded</strong>: there is
       no audio file, no recording history and no server-side audio. In this release your presets do
-      not leave the phone either &mdash; the cloud backup that would carry them is switched off.
+      not leave the phone either &mdash; the cloud backup that would carry them is switched off. The
+      optional Firebase features (Analytics and crash reports, and App announcements) are also off
+      until you turn them on in <em>Settings &rarr; Privacy settings</em>.
     """,
-        play_answers=CLOUD_OFF_ANSWERS + [
-            "Data collected: <strong>audio is not collected</strong> (real-time routing only); app activity, diagnostics and device identifiers may be collected; no account data is collected, because there is no account.",
+        retention="""<p>Everything the app stores stays on your device until you clear its storage or uninstall it. If you email support, your message is used only to answer your query and is deleted on request.</p>""",
+        deletion_promise=False,
+        deletion_days=0,
+        email_no_account=True,
+        no_accounts=True,
+        support_row="**Support email.** If you write to support, your message is used only to answer your query and is deleted on request. This release keeps no account and no server copy of your data.",
+        analytics_row="**Analytics and crash reports.** Collected only while the <strong>Analytics and crash reports</strong> switch is on. Reports already collected are not linked to your name; they are held on Google's retention schedule and expire on their own.",
+        ads_row="**Advertising data.** Held by Google under its own policies, including your advertising ID, which you can reset or delete in Android settings at any time. Advertising data is processed only on the free tier and only while Google's User Messaging Platform reports that ads may be requested.",
+        play_intro="""
+      Google Play asks for a Data safety declaration for every app. The list below reflects this
+      app's current implementation, together with our <strong>proposed</strong> Data safety
+      classifications, and it matches the sections above. The form for this build has
+      <strong>not been submitted to or approved by Google Play</strong>: the final classifications
+      &mdash; including whether a data type is optional and whether it is treated as ephemeral
+      &mdash; are subject to confirmation in Google Play Console.
+    """,
+        play_answers=[
+            "Users can create an account &mdash; <strong>no</strong>. The released app has no sign-in, no account and no server-side profile.",
+            "Account creation is <strong>not required</strong> and is not available in this version.",
+            "Users can request deletion &mdash; <strong>yes</strong> (clearing app storage or uninstalling erases everything on the device at once; this page is the deletion URL, and support can confirm in writing if you need it). Email deletion requests are handled manually, with no fixed turnaround time.",
+            "Data collected: <strong>audio is not collected</strong> (real-time routing only); e-mail address is <strong>not collected</strong> in this build, because there is no account and the cloud backup feature is switched off.",
+            "Advertising ID: collected and shared with Google AdMob on the free tier, and only while Google's User Messaging Platform reports that ads may be requested; Premium removes ads. Proposed classification: not ephemeral &mdash; awaiting confirmation in Google Play Console.",
+            "App activity (analytics events), crash logs and diagnostics: collected only while the in-app <strong>Analytics and crash reports</strong> switch is on. That switch is off by default, so the user can decline this collection. Proposed classifications: optional; crash logs and diagnostics not ephemeral (Crashlytics and Performance Monitoring keep reports under Google's retention schedule) &mdash; awaiting confirmation in Google Play Console.",
+            "Device or other IDs (Firebase app-instance ID): collected only while the <strong>Analytics and crash reports</strong> switch is on. Proposed classification: optional, off by default &mdash; awaiting confirmation in Google Play Console.",
+            "Device or other IDs (Firebase Cloud Messaging registration token): collected only while the separate <strong>App announcements</strong> switch is on. Proposed classification: optional, off by default &mdash; awaiting confirmation in Google Play Console. Turning the switch off unsubscribes the <code>all_users</code> topic and deletes the token.",
+            "Purchase history: processed by Google Play Billing for Premium purchases, where Google is the merchant of record.",
         ],
     ),
     app(
@@ -1718,6 +1793,20 @@ def cloud_section(app):
 
 def contact_section(app, anchor="contact", heading="Contact us", tail=""):
     """The closing section. `tail` adds one page-specific paragraph."""
+    if app["deletion_promise"]:
+        contact_para = (
+            'Email <a href="mailto:%s">%s</a> for privacy questions, a purchase problem or'
+            " a deletion request. We answer data-protection requests within one month and"
+            " deletion requests within %d days."
+            % (EMAIL, EMAIL, app["deletion_days"])
+        )
+    else:
+        contact_para = (
+            'Email <a href="mailto:%s">%s</a> for privacy questions, a purchase problem or'
+            " a deletion request. We answer data-protection requests within one month as UK"
+            " GDPR requires; email deletion requests are handled manually by support, with"
+            " no fixed turnaround time." % (EMAIL, EMAIL)
+        )
     blocks = [
         para(
             "%s is a sole trader based in Northern Ireland, registered with the ICO for"
@@ -1725,12 +1814,7 @@ def contact_section(app, anchor="contact", heading="Contact us", tail=""):
             ' target="_blank">%s</a>.'
             % (CONTROLLER, ICO_URL, ICO)
         ),
-        para(
-            'Email <a href="mailto:%s">%s</a> for privacy questions, a purchase problem or'
-            " a deletion request. We answer data-protection requests within one month and"
-            " deletion requests within %d days."
-            % (EMAIL, EMAIL, app["deletion_days"])
-        ),
+        para(contact_para),
     ]
     if tail:
         blocks.append(para(tail))
@@ -1752,9 +1836,10 @@ def privacy_sections(app):
                 % (app["name"], app["package"], CONTROLLER)
             ),
             para(
-                "It describes the build that is on Google Play now. Where a feature is"
+                "%s Where a feature is"
                 " optional this policy says so, and where the app keeps nothing on our"
                 " servers it says that too. We do not sell personal data."
+                % app["build_scope_note"]
             ),
         ],
     ))
@@ -1777,13 +1862,19 @@ def privacy_sections(app):
     sections.append((
         "access", "What the app can access", [
             para(
-                "The app asks Android for as little as it can. This is the complete list"
-                " for the published build:"
+                app["access_intro"]
+                or (
+                    "The app asks Android for as little as it can. This is the complete list"
+                    " for the published build:"
+                )
             ),
             items_list(app["services"]),
             para(
-                "An item above is used only while the feature that needs it is running, and"
-                " nothing beyond this list is accessed by the app."
+                app["access_tail"]
+                or (
+                    "An item above is used only while the feature that needs it is running, and"
+                    " nothing beyond this list is accessed by the app."
+                )
             ),
         ],
     ))
@@ -1821,12 +1912,16 @@ def privacy_sections(app):
     if app["ads"]:
         ad_blocks = [frag(app["ads"])]
         if app["consent"]:
-            ad_blocks.append(para(
-                "Where the law requires it, the app asks for your advertising consent through"
-                " <strong>Google's User Messaging Platform</strong> before it requests an"
-                " advertisement, and you can change or withdraw that choice from the app's"
-                " privacy options at any time."
-            ))
+            ad_blocks.append(
+                frag(app["consent_note"])
+                if app["consent_note"]
+                else para(
+                    "Where the law requires it, the app asks for your advertising consent through"
+                    " <strong>Google's User Messaging Platform</strong> before it requests an"
+                    " advertisement, and you can change or withdraw that choice from the app's"
+                    " privacy options at any time."
+                )
+            )
         ad_blocks.append(para(
             "Advertising is served and measured by Google and its partners under %s and %s."
             " You can reset or delete your advertising ID, and turn personalised advertising"
@@ -1842,10 +1937,14 @@ def privacy_sections(app):
 
     analytics_blocks = []
     if app["analytics"]:
-        analytics_blocks.append(para(
-            "The app reports anonymous usage, performance and crash information through the"
-            " Google services we configure:"
-        ))
+        analytics_blocks.append(
+            frag(app["analytics_optin"])
+            if app["analytics_optin"]
+            else para(
+                "The app reports anonymous usage, performance and crash information through the"
+                " Google services we configure:"
+            )
+        )
         analytics_blocks.append(items_list(app["analytics"]))
         analytics_blocks.append(para(
             "Those reports carry an app-instance identifier rather than your name, and Google"
@@ -1863,6 +1962,8 @@ def privacy_sections(app):
     sections.append((
         "analytics", "Analytics, diagnostics and crash reports", analytics_blocks
     ))
+    for anchor, heading, extra_blocks in app["extra_privacy_sections"]:
+        sections.append((anchor, heading, [frag(block) for block in extra_blocks]))
 
     if app["extra_processors"]:
         rows = []
@@ -1990,11 +2091,10 @@ def privacy_sections(app):
     sections.append((
         "changes", "Changes to this policy", [
             para(
-                "This page was last updated on %s, and it describes the build that was on"
-                " Google Play on that date. If a change affects what the app collects or where"
+                "This page was last updated on %s, and %s If a change affects what the app collects or where"
                 " it goes, we update this page and the date above before the change ships. If"
                 " the change is significant we will say so on the app's Google Play listing."
-                % policy_date(app)
+                % (policy_date(app), app["changes_scope_note"])
             ),
         ],
     ))
@@ -2119,10 +2219,15 @@ def terms_sections(app):
 
     sections.append(cloud_section(app))
 
+    secure_phrase = (
+        "and for keeping your device secure (this release has no account)"
+        if app["no_accounts"]
+        else "and for keeping your device and your account secure"
+    )
     use_blocks = [
         para(
             "You are responsible for how you use the app, for anything you enter, send or save"
-            " in it, and for keeping your device and your account secure. Keep your own copy of"
+            " in it, " + secure_phrase + ". Keep your own copy of"
             " anything you cannot afford to lose, and where the app can export or share your"
             " data, use it."
         ),
@@ -2219,8 +2324,20 @@ def terms_sections(app):
         ],
     ))
 
-    sections.append((
-        "ending", "Ending this agreement", [
+    if app["no_accounts"]:
+        ending_blocks = [
+            para(
+                "You can end this agreement at any time by uninstalling the app. This release"
+                " has no account to delete; cancelling a subscription is separate and is done"
+                " in Google Play."
+            ),
+            para(
+                "We may end this agreement if you seriously break these terms. Where we do, the"
+                " sections on your licence and on our liability continue to apply."
+            ),
+        ]
+    else:
+        ending_blocks = [
             para(
                 "You can end this agreement at any time by uninstalling the app and, if you"
                 ' created an account, deleting it as the <a href="delete-data.html">data'
@@ -2232,8 +2349,8 @@ def terms_sections(app):
                 " will tell you what happens to any account you hold, and the sections on your"
                 " licence and on our liability continue to apply."
             ),
-        ],
-    ))
+        ]
+    sections.append(("ending", "Ending this agreement", ending_blocks))
 
     sections.append((
         "law", "Governing law", [
@@ -2426,6 +2543,30 @@ def account_blocks(app):
 def email_blocks(app):
     """The email fallback Play requires, which must work even when nothing is stored."""
     subject = urllib.parse.quote("Data deletion request - %s" % plain_name(app))
+    if app["email_no_account"]:
+        return [
+            para(
+                "If you cannot use the device route above &mdash; or you have a question about"
+                ' data held on our side &mdash; email'
+                ' <a href="mailto:%s?subject=%s">%s</a>.' % (EMAIL, subject, EMAIL)
+            ),
+            para(
+                "This release has no account system, so there is no profile of yours for us to"
+                " look up. When you write, include:"
+            ),
+            items_list([
+                "which of our apps the request is about, if you use more than one;",
+                "the Google Play order number from a purchase confirmation, if the request is about paid features.",
+            ]),
+            para(
+                "We will never ask for your password, your sign-in credentials, your ID documents"
+                " or copies of what you saved in the app. Any message that does is not from us."
+            ),
+            para(
+                "Email requests are handled manually by support, and no fixed turnaround time"
+                " is guaranteed."
+            ),
+        ]
     return [
         para(
             "If you cannot use the route above &mdash; or you left an account behind that you"
@@ -2463,9 +2604,12 @@ def deletion_rows(app):
             " reach you."
         )
     rows.append(
-        "**Support email.** The only thing we can hold about you if there is no account:"
-        " deleted on request, and otherwise kept only while your query is open, for up to"
-        " %d days." % app["support_days"]
+        app["support_row"]
+        or (
+            "**Support email.** The only thing we can hold about you if there is no account:"
+            " deleted on request, and otherwise kept only while your query is open, for up to"
+            " %d days." % app["support_days"]
+        )
     )
     rows.append(
         "**Purchase records.** Google keeps these, because it is the merchant of record, so"
@@ -2473,14 +2617,20 @@ def deletion_rows(app):
     )
     if app["analytics"]:
         rows.append(
-            "**Analytics and crash reports.** Reports already collected are not linked to your"
-            " name; they are held on Google's retention schedule and expire on their own."
+            app["analytics_row"]
+            or (
+                "**Analytics and crash reports.** Reports already collected are not linked to your"
+                " name; they are held on Google's retention schedule and expire on their own."
+            )
         )
     if app["ads"]:
         rows.append(
-            "**Advertising data.** Held by Google and its mediated partners under their own"
-            " policies, including your advertising ID, which you can reset or delete in Android"
-            " settings at any time."
+            app["ads_row"]
+            or (
+                "**Advertising data.** Held by Google and its mediated partners under their own"
+                " policies, including your advertising ID, which you can reset or delete in Android"
+                " settings at any time."
+            )
         )
     return rows
 
@@ -2503,12 +2653,18 @@ def billing_blocks(app):
                 " confirmation." % (PLAY_TERMS, EMAIL, EMAIL)
             ),
         ]
-    return [
-        para(
+    purchase_para = (
+        "A purchase is a record held by Google, not an account with us, so deleting your data"
+        " does not cancel it. Uninstalling the app does not cancel it either."
+        if app["no_accounts"]
+        else (
             "A purchase is a record held by Google, not an account with us, so deleting your"
             " data &mdash; or your account &mdash; does not cancel it. Uninstalling the app does"
             " not cancel it either."
-        ),
+        )
+    )
+    return [
+        para(purchase_para),
         para(
             "To cancel, open Google Play &rarr; <em>Payments &amp; subscriptions</em> &rarr;"
             " <em>Subscriptions</em> and cancel the app there. Refunds are handled by Google as"
@@ -2524,7 +2680,9 @@ def billing_blocks(app):
 def play_blocks(app):
     """The Play Data safety declaration, quoted so the page and the form agree."""
     return [
-        para(
+        frag(app["play_intro"])
+        if app["play_intro"]
+        else para(
             "Google Play asks for a Data safety declaration for every app. These are the lines"
             " we declare for this build, and they match the sections above:"
         ),
@@ -2564,8 +2722,13 @@ def delete_sections(app):
             [
                 items_list(deletion_rows(app)),
                 para(
-                    "Deletion is permanent. Once an account or its stored backup has gone, we"
-                    " cannot restore it, so export anything you want to keep first."
+                    (
+                        "Deletion is permanent: once the app's data has been cleared or the app"
+                        " uninstalled, we cannot restore it."
+                        if app["no_accounts"]
+                        else "Deletion is permanent. Once an account or its stored backup has"
+                        " gone, we cannot restore it, so export anything you want to keep first."
+                    )
                 ),
             ],
         ),
@@ -2584,20 +2747,26 @@ def delete_sections(app):
 
 def build_delete_data(app):
     """The full delete-data.html for one app: the Play Console deletion URL."""
-    out = head(
-        app,
-        "delete-data.html",
-        "Delete your data — %s" % app["name"],
+    desc = (
         "How to delete your %s data: what clearing the app's storage removes, and how to ask us"
-        " to delete an account or a stored backup." % app["name"],
+        " to delete anything held on our side." % app["name"]
+        if app["no_accounts"]
+        else "How to delete your %s data: what clearing the app's storage removes, and how to ask us"
+        " to delete an account or a stored backup." % app["name"]
     )
+    out = head(app, "delete-data.html", "Delete your data — %s" % app["name"], desc)
     out += header(app, "delete-data")
     out += '\n  <main class="wrap doc">\n'
     out += "    <h1>Delete your data</h1>\n"
-    out += meta_block(
-        page_meta(app)
-        + [("Deletion requests completed", "Within %d days" % app["deletion_days"])]
-    )
+    if app["deletion_days"]:
+        deletion_meta = [
+            ("Deletion requests completed", "Within %d days" % app["deletion_days"])
+        ]
+    else:
+        deletion_meta = [
+            ("Deletion requests", "Handled manually by email; no fixed turnaround time")
+        ]
+    out += meta_block(page_meta(app) + deletion_meta)
     out += render(delete_sections(app), intro=[note_from_paras(delete_note(app))])
     out += play_block(app)
     out += "\n  </main>\n"

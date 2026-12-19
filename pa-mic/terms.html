@@ -33,7 +33,7 @@
       <strong>Data controller:</strong> Cloudy NI (sole trader)<br />
       <strong>ICO data protection registration:</strong> <a href="https://ico.org.uk" rel="noopener" target="_blank">ZC222090</a><br />
       <strong>Region:</strong> Northern Ireland, United Kingdom<br />
-      <strong>Effective date:</strong> 30 September 2026<br />
+      <strong>Effective date:</strong> 19 December 2026<br />
       <strong>Contact:</strong> <a href="mailto:support@cloudyni.com">support@cloudyni.com</a><br />
     </p>
 
@@ -124,9 +124,15 @@
       on any price written anywhere else.
     </p>
     <p>
-      The free version contains banner and interstitial advertising served by Google AdMob. Buying
-      premium removes advertising. Advertising consent is collected through Google's User
-      Messaging Platform where the law requires it.
+      The free version contains banner and interstitial advertising served by Google AdMob.
+      Interstitials are shown only at natural transitions &mdash; when a broadcast you started
+      stops, or when you leave the settings panel &mdash; and never while a broadcast is live.
+      Before any ad is requested the app asks Google's User Messaging Platform (UMP) whether ads
+      may be requested; if you refuse consent, if the consent check fails or times out, or if you
+      withdraw consent, no ad is requested. Buying Premium removes advertising: for a Premium
+      subscriber the app makes no ad request and does not call <code>MobileAds.initialize()</code>
+      itself (the Google Mobile Ads SDK is still started by its own Android platform component
+      when the app process starts, which makes no ad request).
     </p>
     <p>
       The product identifiers the app requests from Google Play are:
@@ -183,8 +189,8 @@
     <h2 id="use">Acceptable use and your responsibilities</h2>
     <p>
       You are responsible for how you use the app, for anything you enter, send or save in it, and
-      for keeping your device and your account secure. Keep your own copy of anything you cannot
-      afford to lose, and where the app can export or share your data, use it.
+      for keeping your device secure (this release has no account). Keep your own copy of anything
+      you cannot afford to lose, and where the app can export or share your data, use it.
     </p>
     <p>
       Do not try to interfere with the app, its servers or other users, do not try to unlock a
@@ -253,7 +259,7 @@
     </p>
     <h2 id="changes">Changes to the app and to these terms</h2>
     <p>
-      We may update the app and these terms. This is the current version, dated 30 September 2026.
+      We may update the app and these terms. This is the current version, dated 19 December 2026.
       If we change the terms in a way that matters we will update this page before the change
       takes effect, and continuing to use the app after that means you accept the new version.
     </p>
@@ -264,14 +270,12 @@
     </p>
     <h2 id="ending">Ending this agreement</h2>
     <p>
-      You can end this agreement at any time by uninstalling the app and, if you created an
-      account, deleting it as the <a href="delete-data.html">data deletion</a> page describes.
-      Cancelling a subscription is separate and is done in Google Play.
+      You can end this agreement at any time by uninstalling the app. This release has no account
+      to delete; cancelling a subscription is separate and is done in Google Play.
     </p>
     <p>
-      We may end this agreement if you seriously break these terms. Where we do, we will tell you
-      what happens to any account you hold, and the sections on your licence and on our liability
-      continue to apply.
+      We may end this agreement if you seriously break these terms. Where we do, the sections on
+      your licence and on our liability continue to apply.
     </p>
     <h2 id="law">Governing law</h2>
     <p>
@@ -289,7 +293,8 @@
     <p>
       Email <a href="mailto:support@cloudyni.com">support@cloudyni.com</a> for privacy questions,
       a purchase problem or a deletion request. We answer data-protection requests within one
-      month and deletion requests within 30 days.
+      month as UK GDPR requires; email deletion requests are handled manually by support, with no
+      fixed turnaround time.
     </p>
     <p>
       Questions about a charge, a receipt or a refund should go to Google Play first, because

@@ -33,7 +33,7 @@
       <strong>Data controller:</strong> Cloudy NI (sole trader)<br />
       <strong>ICO data protection registration:</strong> <a href="https://ico.org.uk" rel="noopener" target="_blank">ZC222090</a><br />
       <strong>Region:</strong> Northern Ireland, United Kingdom<br />
-      <strong>Last updated:</strong> 30 September 2026<br />
+      <strong>Last updated:</strong> 19 December 2026<br />
       <strong>Contact:</strong> <a href="mailto:support@cloudyni.com">support@cloudyni.com</a><br />
     </p>
     <div class="note">
@@ -41,7 +41,9 @@
         We do not sell your data. Audio is <strong>never recorded and never uploaded</strong>:
         there is no audio file, no recording history and no server-side audio. In this release
         your presets do not leave the phone either &mdash; the cloud backup that would carry them
-        is switched off.
+        is switched off. The optional Firebase features (Analytics and crash reports, and App
+        announcements) are also off until you turn them on in <em>Settings &rarr; Privacy
+        settings</em>.
       </p>
     </div>
     <nav class="toc" aria-label="On this page">
@@ -54,6 +56,7 @@
         <li><a href="#cloud">Accounts, backup and the switched-off cloud feature</a></li>
         <li><a href="#ads">Advertising</a></li>
         <li><a href="#analytics">Analytics, diagnostics and crash reports</a></li>
+        <li><a href="#announcements">App announcements</a></li>
         <li><a href="#purchases">Purchases and subscriptions</a></li>
         <li><a href="#retention">How long we keep things</a></li>
         <li><a href="#rights">Your rights</a></li>
@@ -71,9 +74,9 @@
       page.
     </p>
     <p>
-      It describes the build that is on Google Play now. Where a feature is optional this policy
-      says so, and where the app keeps nothing on our servers it says that too. We do not sell
-      personal data.
+      It describes version 2.6.12 (51) of the app. Where a feature is optional this policy says
+      so, and where the app keeps nothing on our servers it says that too. We do not sell personal
+      data.
     </p>
     <h2 id="device">What stays on your device</h2>
     <p>
@@ -85,6 +88,8 @@
       <li>The last device you connected and your audio routing choices.</li>
       <li>App preferences such as theme, keep-screen-awake and default input.</li>
       <li>The locally cached entitlement for this install.</li>
+      <li>Your privacy choices: the Analytics and crash reports switch, the App announcements
+        switch, and a local record of whether announcements were enabled on this device.</li>
     </ul>
     <p>
       Clearing the app's storage or uninstalling the app deletes all of it at once, without
@@ -92,17 +97,37 @@
     </p>
     <h2 id="access">What the app can access</h2>
     <p>
-      The app asks Android for as little as it can. This is the complete list for the published
-      build:
+      The app asks Android for the permissions the published build declares. The user-facing
+      permissions are listed here so you can match them to the Android prompts you see:
     </p>
     <ul>
-      <li>Microphone</li>
-      <li>Bluetooth</li>
-      <li>Foreground service</li>
+      <li>Microphone (<code>RECORD_AUDIO</code>) — used only while a broadcast is live.</li>
+      <li>Bluetooth and nearby devices (<code>BLUETOOTH</code> and <code>BLUETOOTH_ADMIN</code> on
+        Android 11 and earlier; <code>BLUETOOTH_CONNECT</code> on Android 12 and later) — to find
+        and route to your speakers.</li>
+      <li>Notifications (<code>POST_NOTIFICATIONS</code>) — for the ongoing broadcast notification
+        and, if you turn them on, app announcements.</li>
+      <li>Foreground service (<code>FOREGROUND_SERVICE</code>,
+        <code>FOREGROUND_SERVICE_MICROPHONE</code>) — keeps a broadcast running while you use
+        another app or lock the screen.</li>
+      <li>Internet access (<code>INTERNET</code>) — for ads on the free tier, Google Play billing,
+        and the optional Firebase features described in this policy when you enable them.</li>
+      <li>Audio settings (<code>MODIFY_AUDIO_SETTINGS</code>) and wake lock
+        (<code>WAKE_LOCK</code>) — to route and process audio and to keep it running while the
+        screen is off.</li>
+      <li>Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>) — read by Google
+        AdMob on the free tier.</li>
+      <li>Google Play billing (<code>com.android.vending.BILLING</code>) — for the optional
+        Premium purchase.</li>
     </ul>
     <p>
-      An item above is used only while the feature that needs it is running, and nothing beyond
-      this list is accessed by the app.
+      Permissions are requested only when the feature that needs them is used: the microphone
+      while a broadcast is live, Bluetooth for routing to your speakers, and notifications when a
+      broadcast starts (and for announcements if you turn them on). Internet access is used for
+      ads on the free tier, Google Play billing, and the optional Firebase features described in
+      this policy when you enable them. The app's Google libraries also declare supporting
+      permissions that do not prompt you (network state, install-referrer, ads-services and
+      internal receiver permissions).
     </p>
     <h2 id="handled">Information the app handles</h2>
     <p>
@@ -119,8 +144,11 @@
         <em>Nearby devices</em> permission; without it Bluetooth audio routing cannot work.</li>
       <li><strong>Saved presets.</strong> The names and values of the microphone and effect setups
         you create &mdash; input, output, gain, echo, reverb, pitch and equaliser settings.</li>
-      <li><strong>Diagnostics and analytics</strong> described in the analytics section below.</li>
-      <li><strong>Advertising data</strong> processed by Google AdMob on the free tier.</li>
+      <li><strong>Diagnostics and analytics</strong> described in the analytics section below
+        &mdash; collected only if you turn on the <strong>Analytics and crash reports</strong>
+        switch.</li>
+      <li><strong>Advertising data</strong> processed by Google AdMob on the free tier (see the
+        advertising section).</li>
       <li><strong>Correspondence</strong> you send to support.</li>
     </ul>
     <h2 id="cloud">Accounts, backup and the switched-off cloud feature</h2>
@@ -145,15 +173,26 @@
     <h2 id="ads">Advertising</h2>
     <p>
       The free tier shows banner and interstitial advertising served by <strong>Google
-      AdMob</strong>, with consent collected through <strong>Google's User Messaging
-      Platform</strong> (UMP) where the law requires it. Google and its partners may process your
-      advertising ID, IP address and device information to serve and measure ads. Advertising has
-      no access to your audio, your presets or your Bluetooth connections.
+      AdMob</strong>. Before any ad is requested, the app asks Google's <strong>User Messaging
+      Platform</strong> (UMP) whether ads may be requested, and an ad is requested only when UMP
+      reports that consent has been obtained or is not required in your region. Google and its
+      partners may process your advertising ID, IP address and device information to serve and
+      measure ads. Advertising has no access to your audio, your presets or your Bluetooth
+      connections.
     </p>
     <p>
-      Where the law requires it, the app asks for your advertising consent through
-      <strong>Google's User Messaging Platform</strong> before it requests an advertisement, and
-      you can change or withdraw that choice from the app's privacy options at any time.
+      If you refuse consent, if the consent check fails or times out, or if you withdraw consent,
+      <strong>no ad is requested</strong>. Where UMP reports that a privacy-options entry point is
+      required, <em>Settings &rarr; Privacy settings &rarr; Ad privacy settings</em> reopens
+      Google's consent form, and the advertising status line there shows what UMP currently
+      reports for ads, or that Premium is active.
+    </p>
+    <p>
+      <strong>Premium subscribers see no ads.</strong> For them the app makes no ad request and
+      does not call <code>MobileAds.initialize()</code> itself. The Google Mobile Ads SDK is still
+      started by its own Android platform component (<code>MobileAdsInitProvider</code>) when the
+      app process starts, for every user; that is the SDK's standard bootstrap and does not by
+      itself request an ad.
     </p>
     <p>
       Advertising is served and measured by Google and its partners under <a
@@ -169,15 +208,15 @@
     </p>
     <h2 id="analytics">Analytics, diagnostics and crash reports</h2>
     <p>
-      The app reports anonymous usage, performance and crash information through the Google
-      services we configure:
+      These Firebase services are <strong>optional and off by default</strong>. PA Mic sends
+      usage, crash and performance information to Firebase only if you turn on <strong>Analytics
+      and crash reports</strong> in <em>Settings &rarr; Privacy settings</em>. The switch is off
+      when you install the app, and the app works fully with it off.
     </p>
     <ul>
       <li>Google Analytics for Firebase (anonymous usage analytics)</li>
       <li>Firebase Crashlytics (crash and error diagnostics)</li>
       <li>Firebase Performance Monitoring</li>
-      <li>Firebase Remote Config</li>
-      <li>Firebase Cloud Messaging (push notifications)</li>
     </ul>
     <p>
       Those reports carry an app-instance identifier rather than your name, and Google handles
@@ -186,12 +225,38 @@
       them to find crashes and to see which features are used, not to identify you.
     </p>
     <p>
-      We use Google Analytics for Firebase to understand which features are used, Crashlytics to
-      receive crash and error reports, Performance Monitoring for startup and responsiveness,
-      Remote Config to change feature switches without an app update, and Cloud Messaging to send
-      push notifications if you allow them. Analytics events describe app behaviour (for example
-      &ldquo;preset saved&rdquo;); they never include your audio, and they do not identify you by
-      name. You can turn notifications off in Android settings at any time.
+      Turning <strong>Analytics and crash reports</strong> off stops future collection
+      immediately; it does not delete reports that have already been sent to Firebase, which
+      Google keeps under its own retention schedule.
+    </p>
+    <p>
+      <strong>Firebase Remote Config</strong> is fetched only while the Analytics and crash
+      reports switch is on. No Remote Config value is used by any feature of the app today; if a
+      feature starts to use one, this policy will be updated and a separate choice will be
+      requested.
+    </p>
+    <h2 id="announcements">App announcements</h2>
+    <p>
+      <strong>App announcements</strong> is a separate switch in <em>Settings &rarr; Privacy
+      settings</em>, off by default and independent of advertising consent and of the Analytics
+      and crash reports switch. Only if you turn it on does the app register with <strong>Firebase
+      Cloud Messaging</strong>, obtain a messaging token and subscribe to an app-wide topic
+      (<code>all_users</code>) that we use to send occasional announcements, for example a new
+      feature or an important notice.
+    </p>
+    <p>
+      Turning the switch off unsubscribes the device from the topic and deletes the messaging
+      token. If that cleanup cannot be completed (for example while offline), the app keeps a
+      local record of the registration and retries on the next launch. On a fresh installation
+      where you never turn announcements on, the app makes no Firebase Cloud Messaging request at
+      all; if you installed an earlier version before this setting existed, it may have registered
+      for announcements automatically, and switching announcements on and then off removes that
+      registration.
+    </p>
+    <p>
+      The ongoing "microphone live" notification is created locally by the app and does not use
+      Firebase Cloud Messaging. You can turn notifications off for the app in Android settings at
+      any time.
     </p>
     <h2 id="purchases">Purchases and subscriptions</h2>
     <p>
@@ -215,8 +280,8 @@
     <h2 id="retention">How long we keep things</h2>
     <p>
       Everything the app stores stays on your device until you clear its storage or uninstall it.
-      Support email is kept only while the query is open and is deleted on request, within 90
-      days.
+      If you email support, your message is used only to answer your query and is deleted on
+      request.
     </p>
     <p>
       Because this release keeps nothing on our servers, there is no record of yours for us to
@@ -256,10 +321,10 @@
     </p>
     <h2 id="changes">Changes to this policy</h2>
     <p>
-      This page was last updated on 30 September 2026, and it describes the build that was on
-      Google Play on that date. If a change affects what the app collects or where it goes, we
-      update this page and the date above before the change ships. If the change is significant we
-      will say so on the app's Google Play listing.
+      This page was last updated on 19 December 2026, and it describes version 2.6.12 (51) of the
+      app. If a change affects what the app collects or where it goes, we update this page and the
+      date above before the change ships. If the change is significant we will say so on the app's
+      Google Play listing.
     </p>
     <h2 id="contact">Contact us</h2>
     <p>
@@ -270,7 +335,8 @@
     <p>
       Email <a href="mailto:support@cloudyni.com">support@cloudyni.com</a> for privacy questions,
       a purchase problem or a deletion request. We answer data-protection requests within one
-      month and deletion requests within 30 days.
+      month as UK GDPR requires; email deletion requests are handled manually by support, with no
+      fixed turnaround time.
     </p>
     <p>
       The exact steps for deleting data, and what to send us if you cannot use them, are on the <a
