@@ -33,15 +33,15 @@
       <strong>Data controller:</strong> Cloudy NI (sole trader)<br />
       <strong>ICO data protection registration:</strong> <a href="https://ico.org.uk" rel="noopener" target="_blank">ZC222090</a><br />
       <strong>Region:</strong> Northern Ireland, United Kingdom<br />
-      <strong>Last updated:</strong> 30 September 2026<br />
+      <strong>Last updated:</strong> 20 December 2026<br />
       <strong>Contact:</strong> <a href="mailto:support@cloudyni.com">support@cloudyni.com</a><br />
     </p>
     <div class="note">
       <p>
         We do not sell your data and we do not use what you write to target advertising. Your mood
-        check-ins, notes and favourites are private to your device unless you deliberately switch
-        on the optional encrypted backup. There is no shadow profile, no social feed and no
-        sharing with other users &mdash; nothing in this app is public.
+        check-ins, favourites and anything you write are private to your device unless you
+        deliberately switch on the optional encrypted backup. There is no shadow profile, no
+        social feed and no sharing with other users &mdash; nothing in this app is public.
       </p>
     </div>
     <nav class="toc" aria-label="On this page">
@@ -56,6 +56,7 @@
         <li><a href="#children">Children and families</a></li>
         <li><a href="#ads">Advertising</a></li>
         <li><a href="#analytics">Analytics, diagnostics and crash reports</a></li>
+        <li><a href="#not-behind-switch">What is not behind the analytics switch</a></li>
         <li><a href="#purchases">Purchases and subscriptions</a></li>
         <li><a href="#retention">How long we keep things</a></li>
         <li><a href="#rights">Your rights</a></li>
@@ -83,9 +84,16 @@
       to us:
     </p>
     <ul>
-      <li>Your favourite affirmations and your reading history.</li>
-      <li>Mood check-ins and any notes you attach to them.</li>
-      <li>Reminder schedule, theme, text size and app-lock settings.</li>
+      <li>Your favourite affirmations and the history of affirmations the app has shown you.</li>
+      <li>Mood check-ins: the date, whether it was the morning or evening check-in, and the emoji
+        you chose.</li>
+      <li>Any affirmations you write yourself, and your streak counts and dates.</li>
+      <li>Reminder days and times, theme and colour choices, dark mode, your language, your
+        selected category.</li>
+      <li>Progress records (for example, your first mood check-in).</li>
+      <li>If your data contains them — for example from an older copy of the app or a restored
+        backup — journal entries (the prompt, what you wrote and any mood you attached), your own
+        collections, and affirmations you scheduled for a date with a note.</li>
       <li>The locally cached premium entitlement for this install.</li>
     </ul>
     <p>
@@ -94,15 +102,26 @@
     </p>
     <h2 id="access">What the app can access</h2>
     <p>
-      The app asks Android for as little as it can. This is the complete list for the published
-      build:
+      The app asks Android for as little as it can. These are the permissions the published build
+      declares:
     </p>
     <ul>
-      <li>Notifications</li>
+      <li>Notifications (<code>POST_NOTIFICATIONS</code>) — optional daily reminders. You can
+        refuse or turn them off.</li>
+      <li>Internet and network state (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>) —
+        ads, Google Play Billing, the optional cloud backup, the optional analytics, and links you
+        tap.</li>
+      <li>Billing (<code>com.android.vending.BILLING</code>) — to buy and check the subscription.</li>
+      <li>Start at boot and app-updated (<code>RECEIVE_BOOT_COMPLETED</code>) — so reminders are
+        rescheduled after a restart.</li>
     </ul>
     <p>
-      An item above is used only while the feature that needs it is running, and nothing beyond
-      this list is accessed by the app.
+      The Google libraries the app ships (AdMob, Firebase, Google Play Billing, Play Integrity)
+      add their own entries to the app's manifest, including permission to read the Android
+      advertising ID (<code>com.google.android.gms.permission.AD_ID</code>) and Android's Privacy
+      Sandbox ad-services permissions. The app declares no permission for location, camera,
+      microphone, contacts, calendar, SMS or photos and media, and it never reads your files or
+      galleries.
     </p>
     <h2 id="handled">Information the app handles</h2>
     <p>
@@ -110,32 +129,40 @@
       transmits, and where it goes.
     </p>
     <ul>
-      <li><strong>Your favourites and history.</strong> The affirmations you save, and which ones
-        you have seen, are stored on your device so the app can continue where you left off.</li>
-      <li><strong>Mood check-ins.</strong> If you record a mood, that entry and its date are
-        stored on your device. It is your own private log: it is not used for advertising, not
-        used to profile you, and not shared with anyone.</li>
-      <li><strong>Settings.</strong> Theme, reminder times, notification preferences, text size
-        and the optional app lock or PIN.</li>
-      <li><strong>An optional account email</strong>, only if you choose to switch on encrypted
-        cloud backup.</li>
+      <li><strong>Your favourites, history, mood check-ins, your own affirmations and
+        settings</strong> — stored on your device, as listed above.</li>
+      <li><strong>An optional account email</strong>, only if you create an account to use
+        encrypted cloud backup. The email address and the password you choose are sent to Supabase
+        Auth (our processor) so you can sign in. We do not receive your password, and the app
+        itself sends your content nowhere except the encrypted backup described below.</li>
       <li><strong>Purchase verification.</strong> When you buy or restore Premium the app asks a
         verification service that we run ourselves to confirm the purchase with Google. That
-        request carries the Google Play purchase token, the product or subscription identifier and
-        the app package name &mdash; and, if Play Integrity checking is switched on, an
-        app-integrity token. It never carries your email, your favourites, your history or your
-        mood entries. The service asks Google for a verdict and keeps no database of its own.</li>
-      <li><strong>Diagnostics and analytics</strong> described in the analytics section below.</li>
-      <li><strong>Advertising data</strong> processed by Google AdMob on the free tier.</li>
+        request carries the Google Play purchase token, the product or subscription identifier,
+        the app package name and — if Play Integrity checking is switched on — an app-integrity
+        token. It never carries your email, your favourites, your history or your mood entries.
+        The service asks Google for a verdict and keeps no database of its own.</li>
+      <li><strong>Diagnostics and analytics</strong> — described in the analytics section below.
+        Off until you turn them on.</li>
+      <li><strong>Advertising data</strong> processed by Google AdMob on the free tier — see the
+        advertising section.</li>
+      <li><strong>Push messages.</strong> The app registers with Google's Firebase Cloud Messaging
+        for notification delivery; the analytics section explains what that does and does not do
+        with your analytics choice.</li>
       <li><strong>Correspondence</strong> you send to support.</li>
     </ul>
     <h2 id="cloud">Optional encrypted cloud backup</h2>
     <p>
       Cloud backup is <strong>optional and off by default</strong>. The app is fully usable signed
       out, and everything works with no account at all. If you choose to create one, a copy of
-      your favourites, history, mood check-ins and settings is encrypted on your device before it
-      is uploaded, so the server stores a blob it cannot read. Authentication and storage are
-      handled by Supabase (our processor, servers in the EU, eu-west-2).
+      your favourites, history, mood check-ins, your own affirmations and your streak counts is
+      encrypted on your device before it is uploaded, so what is stored is a blob nobody can read
+      without your password. Authentication and storage are handled by <strong>Supabase</strong>
+      (our processor).
+    </p>
+    <p>
+      Creating an account sends your email address and the password you choose to Supabase Auth so
+      you can sign in. The same password is what unlocks your backup, so we (Cloudy NI) never see
+      it and cannot decrypt the stored copy.
     </p>
     <p>
       There is no advertising profile behind the account and no selling of data. The account
@@ -145,14 +172,20 @@
       If you choose to use that optional feature, these rules apply:
     </p>
     <ul>
-      <li>Your content is encrypted on your device before upload. The server cannot read it, and
-        neither can we.</li>
-      <li>A forgotten backup password cannot be recovered by us and the backup cannot be decrypted
-        without it. There is no master key or reset. Keep your own copy of anything you cannot
-        afford to lose.</li>
-      <li>You may delete the account and the encrypted blob at any time &mdash; see the <a
-        href="delete-data.html">data deletion</a> page. We complete verified deletions within 30
-        days.</li>
+      <li>Your content is encrypted on your device before upload (AES-256-GCM, with a key derived
+        from your password). The stored copy is the ciphertext and the initialisation vector only;
+        we never see your password and cannot decrypt it.</li>
+      <li>Because the same password signs you in, Supabase Auth handles that password whenever you
+        sign in or create the account; the backup is protected against anyone who has the stored
+        data and not your password.</li>
+      <li>A forgotten backup password cannot be recovered by us, and a backup made with an old
+        password cannot be opened with a new one. There is no master key or reset. Keep your own
+        copy of anything you cannot afford to lose.</li>
+      <li>One encrypted backup is kept per account, and our database rules allow only that
+        signed-in account to read or write it.</li>
+      <li>You may sign out (which stops further backups from this device and clears the session
+        and the encryption key from the app) or delete the account and the encrypted backup at any
+        time &mdash; see the <a href="delete-data.html">data deletion</a> page.</li>
     </ul>
     <p>
       Deleting the account deletes the stored backup with it. Both routes &mdash; the in-app one
@@ -161,7 +194,7 @@
     </p>
     <h2 id="sensitive">Sensitive information</h2>
     <p>
-      Mood check-ins and any notes you write can say something about your wellbeing, so we treat
+      Mood check-ins and anything you write can say something about your wellbeing, so we treat
       them as the most sensitive thing in the app. They are written to your device's private
       storage, are excluded from advertising and from analytics events, and are never used to
       build a profile of you. They reach a server only if you deliberately create an account and
@@ -189,17 +222,23 @@
     </p>
     <h2 id="ads">Advertising</h2>
     <p>
-      The free version shows advertising served by <strong>Google AdMob</strong>, with consent
-      collected through <strong>Google's User Messaging Platform</strong> where the law requires
-      it. Google and its partners may process your advertising ID, IP address and device
-      information to serve and measure ads. Your mood check-ins, favourites and history are never
-      passed to AdMob or to any advertiser, and advertising is never targeted at how you are
-      feeling.
+      The free version shows advertising served by <strong>Google AdMob</strong> (a banner and, at
+      a break in the app, a full-screen ad), with consent collected through <strong>Google's User
+      Messaging Platform</strong> where the law requires it. Google and its partners may process
+      your advertising ID, IP address and device information to serve and measure ads. Your mood
+      check-ins, your journal entries, your favourites and your history are never passed to AdMob
+      or to any advertiser, and advertising is never targeted at how you are feeling.
     </p>
     <p>
-      Where the law requires it, the app asks for your advertising consent through
-      <strong>Google's User Messaging Platform</strong> before it requests an advertisement, and
-      you can change or withdraw that choice from the app's privacy options at any time.
+      The app asks Google's consent library for permission before it requests any ad, and it
+      requests no ad at all while that answer is no. Where a choice is required you can review or
+      change it at any time under <strong>Me &rarr; Privacy &amp; data &rarr; Manage ad privacy
+      choices</strong>; the app then re-reads Google's answer and stops requesting ads if consent
+      was withdrawn.
+    </p>
+    <p>
+      You can reset or delete your advertising ID, and turn personalised advertising off, in
+      Android <em>Settings &rarr; Privacy &rarr; Ads</em>.
     </p>
     <p>
       Advertising is served and measured by Google and its partners under <a
@@ -215,15 +254,14 @@
     </p>
     <h2 id="analytics">Analytics, diagnostics and crash reports</h2>
     <p>
-      The app reports anonymous usage, performance and crash information through the Google
-      services we configure:
+      The app ships Google's Firebase libraries. <strong>Three of them collect data for us, and
+      all three are off until you turn them on</strong> under <em>Me &rarr; Privacy &amp; data
+      &rarr; Share analytics &amp; diagnostics</em>:
     </p>
     <ul>
       <li>Google Analytics for Firebase (anonymous usage analytics)</li>
       <li>Firebase Crashlytics (crash and error diagnostics)</li>
       <li>Firebase Performance Monitoring</li>
-      <li>Firebase Remote Config</li>
-      <li>Firebase Cloud Messaging (push notifications)</li>
     </ul>
     <p>
       Those reports carry an app-instance identifier rather than your name, and Google handles
@@ -232,14 +270,32 @@
       them to find crashes and to see which features are used, not to identify you.
     </p>
     <p>
-      We use <strong>Google Analytics for Firebase</strong> (GA4) for anonymous usage analytics,
-      <strong>Crashlytics</strong> for crash and error reports, <strong>Firebase Performance
-      Monitoring</strong> for startup and responsiveness, <strong>Remote Config</strong> to change
-      feature switches without an app update, and <strong>Firebase Cloud Messaging</strong> for
-      reminder notifications if you allow them. Analytics events describe app behaviour (for
-      example &ldquo;affirmation opened&rdquo;); they never contain the text you write in a mood
-      check-in or a note, and they do not identify you by name. You can turn notifications off in
-      Android settings at any time.
+      If you never turn that switch on, none of those three sends anything. The choice is entirely
+      optional, it is not a condition of using the app, and it is separate from the advertising
+      choice: agreeing to ads does not turn analytics on, and turning analytics on does not turn
+      ads on.
+    </p>
+    <p>
+      <strong>Turning the switch off</strong> stops future collection from this device. It does
+      not delete reports that have already been sent: those are held by Google under our Firebase
+      configuration, and they are not linked to your name.
+    </p>
+    <h2 id="not-behind-switch">What is not behind the analytics switch</h2>
+    <p>
+      <strong>Firebase Cloud Messaging</strong> (push) and <strong>Firebase Remote Config</strong>
+      (feature settings that can change without an app update) are not analytics and keep working
+      whichever way the analytics switch is set, because the app needs them. They use a Firebase
+      installation identifier issued by Google and, for messaging, a registration token; the app
+      subscribes to two topics &mdash; <code>all_users</code> (occasional app announcements) and
+      <code>play-rtdn</code> (Google Play billing notifications, so a cancellation or renewal can
+      be reconciled in the background).
+    </p>
+    <p>
+      Turning notifications off in Android settings stops reminder notifications; it does not stop
+      those silent billing messages. The Firebase Cloud Messaging and Remote Config libraries are
+      provided by Google under the <a href="https://firebase.google.com/support/privacy"
+      rel="noopener noreferrer" target="_blank">Firebase privacy and security</a> terms and the
+      Google Privacy Policy.
     </p>
     <h2 id="purchases">Purchases and subscriptions</h2>
     <p>
@@ -262,15 +318,17 @@
     </p>
     <h2 id="retention">How long we keep things</h2>
     <p>
-      Affirmations, favourites, history and mood check-ins stay on your device until you clear the
-      app's storage or uninstall it. If you create an account, the encrypted backup is kept until
-      you delete the backup or the account from inside the app, after which it is removed from our
-      processor's storage. Deletion requests made by email are completed within 30 days, and
-      aggregated, non-identifying analytics are retained by Google under our Firebase
-      configuration. A Play purchase token sent for entitlement verification is used only to
-      answer that one request and is not written to a database by our verification service; Google
-      keeps the underlying Play purchase record under its own policies. Support correspondence is
-      kept only as long as needed to answer the query.
+      Affirmations, favourites, history, mood check-ins and settings stay on your device until you
+      clear the app's storage or uninstall it. If you create an account, the encrypted backup is
+      kept until you delete the account; deleting it inside the app removes the sign-in account
+      and the stored backup row. Deletion requests made by email are completed within 30 days.
+      Analytics and crash reports, once sent with your consent, are retained by Google under our
+      Firebase configuration; turning the analytics switch off stops future reports but does not
+      delete those already sent. A Play purchase token sent for entitlement verification is used
+      only to answer that one request and is not written to a database by our verification
+      service; Google keeps the underlying Play purchase record under its own policies. Support
+      correspondence is kept only as long as needed to answer the query, and deleted within 90
+      days of our last reply if you ask us to.
     </p>
     <p>
       A cloud copy is kept only for as long as the account exists; deleting the account, or asking
@@ -315,7 +373,7 @@
     </p>
     <h2 id="changes">Changes to this policy</h2>
     <p>
-      This page was last updated on 30 September 2026, and it describes the build that was on
+      This page was last updated on 20 December 2026, and it describes the build that was on
       Google Play on that date. If a change affects what the app collects or where it goes, we
       update this page and the date above before the change ships. If the change is significant we
       will say so on the app's Google Play listing.

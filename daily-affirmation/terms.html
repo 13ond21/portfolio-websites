@@ -33,7 +33,7 @@
       <strong>Data controller:</strong> Cloudy NI (sole trader)<br />
       <strong>ICO data protection registration:</strong> <a href="https://ico.org.uk" rel="noopener" target="_blank">ZC222090</a><br />
       <strong>Region:</strong> Northern Ireland, United Kingdom<br />
-      <strong>Effective date:</strong> 30 September 2026<br />
+      <strong>Effective date:</strong> 20 December 2026<br />
       <strong>Contact:</strong> <a href="mailto:support@cloudyni.com">support@cloudyni.com</a><br />
     </p>
 
@@ -123,9 +123,8 @@
     <p>
       Premium is a subscription: it renews each month until you cancel in Google Play. The only
       one-time product this app ever sold was the legacy colour pack, which is withdrawn from sale
-      &mdash; it remains valid for customers who already own it, and reinstall-and-restore brings
-      it back. Google Play's purchase sheet, not this page, states the price and whether something
-      renews.
+      and is no longer listed in Google Play; the app no longer offers it and cannot restore it.
+      Google Play's purchase sheet, not this page, states the price and whether something renews.
     </p>
     <p>
       The free version contains advertising served by Google AdMob, with consent collected through
@@ -137,8 +136,6 @@
     </p>
     <ul>
       <li><code>premium_monthly</code> &mdash; monthly auto-renewing subscription</li>
-      <li><code>premium_colors</code> &mdash; a legacy one-time unlock that is <strong>no longer
-        sold</strong>; it can still be restored if you bought it</li>
     </ul>
     <p>
       The product identifiers below are the ones the app requests from Google Play. The
@@ -171,9 +168,15 @@
     <p>
       Cloud backup is <strong>optional and off by default</strong>. The app is fully usable signed
       out, and everything works with no account at all. If you choose to create one, a copy of
-      your favourites, history, mood check-ins and settings is encrypted on your device before it
-      is uploaded, so the server stores a blob it cannot read. Authentication and storage are
-      handled by Supabase (our processor, servers in the EU, eu-west-2).
+      your favourites, history, mood check-ins, your own affirmations and your streak counts is
+      encrypted on your device before it is uploaded, so what is stored is a blob nobody can read
+      without your password. Authentication and storage are handled by <strong>Supabase</strong>
+      (our processor).
+    </p>
+    <p>
+      Creating an account sends your email address and the password you choose to Supabase Auth so
+      you can sign in. The same password is what unlocks your backup, so we (Cloudy NI) never see
+      it and cannot decrypt the stored copy.
     </p>
     <p>
       There is no advertising profile behind the account and no selling of data. The account
@@ -183,14 +186,20 @@
       If you choose to use that optional feature, these rules apply:
     </p>
     <ul>
-      <li>Your content is encrypted on your device before upload. The server cannot read it, and
-        neither can we.</li>
-      <li>A forgotten backup password cannot be recovered by us and the backup cannot be decrypted
-        without it. There is no master key or reset. Keep your own copy of anything you cannot
-        afford to lose.</li>
-      <li>You may delete the account and the encrypted blob at any time &mdash; see the <a
-        href="delete-data.html">data deletion</a> page. We complete verified deletions within 30
-        days.</li>
+      <li>Your content is encrypted on your device before upload (AES-256-GCM, with a key derived
+        from your password). The stored copy is the ciphertext and the initialisation vector only;
+        we never see your password and cannot decrypt it.</li>
+      <li>Because the same password signs you in, Supabase Auth handles that password whenever you
+        sign in or create the account; the backup is protected against anyone who has the stored
+        data and not your password.</li>
+      <li>A forgotten backup password cannot be recovered by us, and a backup made with an old
+        password cannot be opened with a new one. There is no master key or reset. Keep your own
+        copy of anything you cannot afford to lose.</li>
+      <li>One encrypted backup is kept per account, and our database rules allow only that
+        signed-in account to read or write it.</li>
+      <li>You may sign out (which stops further backups from this device and clears the session
+        and the encryption key from the app) or delete the account and the encrypted backup at any
+        time &mdash; see the <a href="delete-data.html">data deletion</a> page.</li>
     </ul>
     <p>
       Deleting the account deletes the stored backup with it. Both routes &mdash; the in-app one
@@ -277,7 +286,7 @@
     </p>
     <h2 id="changes">Changes to the app and to these terms</h2>
     <p>
-      We may update the app and these terms. This is the current version, dated 30 September 2026.
+      We may update the app and these terms. This is the current version, dated 20 December 2026.
       If we change the terms in a way that matters we will update this page before the change
       takes effect, and continuing to use the app after that means you accept the new version.
     </p>
