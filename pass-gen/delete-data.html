@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Delete your data — Pass Gen</title>
-  <meta name="description" content="How to delete your Pass Gen data: what clearing the app's storage removes, and how to ask us to delete an account or a stored backup." />
+  <meta name="description" content="How to delete your Pass Gen data: what clearing the app's storage removes, and how to delete your saved cloud backup." />
   <meta name="theme-color" content="#a78bfa" />
   <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://cloudyni.com/pass-gen/delete-data.html" />
@@ -33,22 +33,27 @@
       <strong>Data controller:</strong> Cloudy NI (sole trader)<br />
       <strong>ICO data protection registration:</strong> <a href="https://ico.org.uk" rel="noopener" target="_blank">ZC222090</a><br />
       <strong>Region:</strong> Northern Ireland, United Kingdom<br />
-      <strong>Last updated:</strong> 30 September 2026<br />
+      <strong>Last updated:</strong> 27 December 2026<br />
       <strong>Contact:</strong> <a href="mailto:support@cloudyni.com">support@cloudyni.com</a><br />
       <strong>Deletion requests completed:</strong> Within 30 days<br />
     </p>
     <div class="note">
       <p>
-        Pass Gen stores nothing on our servers unless you create an account and turn on the
-        encrypted backup. Device data is deleted by clearing the app's storage; the account and
-        its backup are deleted in the app or by email.
+        Pass Gen stores nothing on our servers unless you choose to create an optional Cloudy NI
+        account and turn on the encrypted cloud backup. That backup holds <strong>generator
+        settings only</strong> &mdash; generated passwords and your History are never uploaded.
+        Device data is deleted by clearing the app's storage. Tapping Delete cloud backup in the
+        app removes the Pass Gen backup we store and nothing else, taking effect immediately when
+        that request succeeds: your shared Cloudy NI sign-in, and our other apps' records, are not
+        affected. The sign-in itself is removed only on a separate request to support@cloudyni.com,
+        which we carry out by hand within 30 days after we have verified it.
       </p>
     </div>
     <nav class="toc" aria-label="On this page">
       <strong>On this page</strong>
       <ul>
         <li><a href="#device">Delete what is on your device</a></li>
-        <li><a href="#account">Delete your account and its stored backup</a></li>
+        <li><a href="#account">Delete your Pass Gen cloud backup</a></li>
         <li><a href="#email">Ask us to delete it by email</a></li>
         <li><a href="#what">What that deletes, and what stays</a></li>
         <li><a href="#billing">Deleting data does not cancel a subscription</a></li>
@@ -61,7 +66,7 @@
       Android in a couple of taps, straight away.
     </p>
     <ol>
-      <li>If you created an account, delete it first, while you are still signed in, using the route in the next section.</li>
+      <li>If you turned on the optional cloud backup, delete the backup first, while you are still signed in, using the route in the next section.</li>
       <li>Open Android <strong>Settings</strong> &rarr; <strong>Apps</strong> &rarr; <strong>Pass Gen</strong>.</li>
       <li>Tap <strong>Storage</strong>, then <strong>Clear storage</strong>. That erases every entry, preference and cached file in one step.</li>
       <li>To remove the app as well, tap <strong>Uninstall</strong> &mdash; or hold the app's icon on your home screen and choose <strong>Uninstall</strong>.</li>
@@ -71,28 +76,49 @@
       it is managed in <strong>Settings</strong> &rarr; <strong>Google</strong> &rarr;
       <strong>Backup</strong>, not here.
     </p>
-    <h2 id="account">Delete your account and its stored backup</h2>
+    <h2 id="account">Delete your Pass Gen cloud backup</h2>
     <p>
-      <strong>Delete an optional cloud backup account (only if you created one)</strong>
+      <strong>Delete your Pass Gen cloud backup (only if you turned the backup on)</strong>
     </p>
     <p>
-      Open the app &rarr; <strong>Settings &rarr; Cloud backup &rarr; Delete account</strong> and
-      type DELETE to confirm, or email <a
-      href="mailto:support@cloudyni.com?subject=Pass%20Gen%20account%20deletion">support@cloudyni.com</a>
-      with the subject &ldquo;Pass Gen account deletion&rdquo; from the address you signed up
-      with. Either route removes the account and its encrypted blob, and we send one short
-      confirmation reply when it is done.
+      In the app open <strong>Settings</strong> and, in the <strong>Cloud backup</strong> card,
+      tap <strong>Delete cloud backup</strong>, then confirm. That deletes only the encrypted Pass
+      Gen backup we store for you, taking effect immediately when that request succeeds, and signs
+      you out of Pass Gen on this device; the app keeps working on your device without cloud
+      backup. The backup holds generator settings only &mdash; never generated passwords or your
+      History. Your shared Cloudy NI sign-in is <strong>not</strong> deleted, and your other
+      Cloudy NI apps and their data are not affected. <strong>Sign out</strong> is the lighter
+      option: it stops backups from this device and leaves the backup in place.
     </p>
     <p>
-      If you have already lost access to the account, use the email route below: once we can
-      confirm the account is yours, we will delete it and everything attached to it.
+      The optional backup needs an <strong>optional Cloudy NI account</strong> (email and
+      password); creating an account is <strong>not required</strong> to use the app. The account's
+      email address is processed for sign-in and for storing the backup by Supabase, our processor,
+      on EU servers (eu-west-2).
+    </p>
+    <p>
+      You can also email <a
+      href="mailto:support@cloudyni.com?subject=Pass%20Gen%20cloud%20backup%20deletion">support@cloudyni.com</a>
+      with the subject &ldquo;Pass Gen cloud backup deletion&rdquo; from the address you signed up
+      with. We carry that request out by hand within 30 days after we have verified it, and confirm
+      in a short reply. To remove the shared Cloudy NI sign-in itself, email the same address and
+      ask for it explicitly: that is a separate request, also carried out by hand within 30 days
+      after verification, and account removal is not automated.
+    </p>
+    <p>
+      If you have already lost access to the account, use the email route below. Once we have
+      verified that the request comes from the account holder, we can remove the Pass Gen cloud
+      backup, and &mdash; only if you explicitly ask us to &mdash; the shared Cloudy NI sign-in as
+      well. Either way, that request does not delete the records our other Cloudy NI apps hold.
     </p>
     <h2 id="email">Ask us to delete it by email</h2>
     <p>
       If you cannot use the route above &mdash; or you left an account behind that you can no
       longer reach &mdash; email <a
-      href="mailto:support@cloudyni.com?subject=Data%20deletion%20request%20-%20Pass%20Gen">support@cloudyni.com</a>
-      and we will delete it for you.
+      href="mailto:support@cloudyni.com?subject=Data%20deletion%20request%20-%20Pass%20Gen">support@cloudyni.com</a>.
+      Say whether you want only the Pass Gen cloud backup deleted, or the shared Cloudy NI sign-in
+      removed as well: removing the sign-in is a separate request, acted on only if you ask for it
+      explicitly, and we verify the request before either action.
     </p>
     <p>
       Send the request from the address the account uses if you can, and include:
@@ -108,20 +134,24 @@
       of what you saved in the app. Any message that does is not from us.
     </p>
     <p>
-      We check the request against the account, delete it, and reply to confirm. Deletion requests
-      are completed within <strong>30 days</strong>.
+      We verify the request before acting on either part, and reply to confirm what was removed.
+      Deletion requests are completed within <strong>30 days</strong> after we have verified the
+      request. Removing the Pass Gen cloud backup, or the shared sign-in, does not delete the
+      records our other Cloudy NI apps hold.
     </p>
     <h2 id="what">What that deletes, and what stays</h2>
     <ul>
       <li><strong>On your device.</strong> The entries, preferences and cached files the app
         saved. Clearing storage or uninstalling removes them at once, and no copy of them exists
         on our side.</li>
-      <li><strong>Your account and everything attached to it.</strong> The email address you
-        signed up with, the stored backup or shared data, and any device token that lets the app
-        reach you.</li>
+      <li><strong>Your Pass Gen cloud backup.</strong> The encrypted blob stored for your account,
+        which holds generator settings only. Tapping Delete cloud backup in the app removes it,
+        taking effect immediately when that request succeeds; a request sent to us by email is
+        carried out by hand within 30 days after we have verified it. Your shared Cloudy NI sign-in
+        and the records of our other Cloudy NI apps are not removed by that button.</li>
       <li><strong>Support email.</strong> The only thing we can hold about you if there is no
-        account: deleted on request, and otherwise kept only while your query is open, for up to
-        90 days.</li>
+        account: deleted on request, within 30 days; an open support thread may be kept while your
+        query is still open, for up to 90 days.</li>
       <li><strong>Purchase records.</strong> Google keeps these, because it is the merchant of
         record, so they outlive a deletion request. We never see or hold your payment details.</li>
       <li><strong>Analytics and crash reports.</strong> Reports already collected are not linked
@@ -131,8 +161,18 @@
         settings at any time.</li>
     </ul>
     <p>
-      Deletion is permanent. Once an account or its stored backup has gone, we cannot restore it,
-      so export anything you want to keep first.
+      Deletion is permanent. Once your Pass Gen cloud backup has been deleted we cannot restore
+      it; the app keeps working on your device without cloud backup.
+    </p>
+    <p>
+      Our processor (Supabase) and Google may hold their own backups and logs under their terms.
+      The periods on this page are the ones we control and apply to what we store; we make no
+      claim here about how quickly a copy held in a provider's backup or logs is erased.
+    </p>
+    <p>
+      This page describes the procedure the app provides and what we do when you ask us by email.
+      It explains the documented process; it is not a claim that the deletion step has been
+      independently audited or verified against our production systems.
     </p>
     <h2 id="billing">Deleting data does not cancel a subscription</h2>
     <p>
@@ -158,9 +198,11 @@
       <li>Users can create an account &mdash; <strong>yes</strong> (optional encrypted backup
         only; the app is fully usable signed out).</li>
       <li>Account creation is <strong>not required</strong> to use the app.</li>
-      <li>Users can request deletion &mdash; <strong>yes</strong> (in-app, by email, or by
-        clearing app storage / uninstalling; this page is the deletion URL).</li>
-      <li>Deletion requests are completed within <strong>30 days</strong>.</li>
+      <li>Users can request deletion &mdash; <strong>yes</strong> (in-app Settings &rarr; Cloud
+        backup &rarr; Delete cloud backup, by email, or by clearing app storage / uninstalling;
+        this page is the deletion URL).</li>
+      <li>Deletion requests are completed within <strong>30 days</strong> after we have verified the
+        request.</li>
       <li>Data collected: generated passwords are <strong>not</strong> collected; app activity,
         diagnostics and device identifiers may be collected; the optional account email is
         collected.</li>

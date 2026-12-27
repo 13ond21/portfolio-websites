@@ -33,7 +33,7 @@
       <strong>Data controller:</strong> Cloudy NI (sole trader)<br />
       <strong>ICO data protection registration:</strong> <a href="https://ico.org.uk" rel="noopener" target="_blank">ZC222090</a><br />
       <strong>Region:</strong> Northern Ireland, United Kingdom<br />
-      <strong>Effective date:</strong> 30 September 2026<br />
+      <strong>Effective date:</strong> 27 December 2026<br />
       <strong>Contact:</strong> <a href="mailto:support@cloudyni.com">support@cloudyni.com</a><br />
     </p>
 
@@ -133,8 +133,7 @@
       <li><code>pass_gen_premium_monthly</code> &mdash; monthly auto-renewing subscription</li>
     </ul>
     <p>
-      The product identifiers below are the ones the app requests from Google Play. The
-      <strong>price is deliberately not fixed on this page</strong>: Play is the merchant of
+      The <strong>price is deliberately not fixed on this page</strong>: Play is the merchant of
       record and the amount you pay is always the amount shown on the Google Play purchase sheet
       when you confirm, including any local tax. Treat the price on that screen as the
       authoritative one.
@@ -162,11 +161,18 @@
     <h2 id="cloud">Optional encrypted cloud backup</h2>
     <p>
       Pass Gen generates passwords <strong>on your device</strong>. There is no Pass Gen vault in
-      the cloud and no sign-in required. An <strong>optional, off-by-default encrypted
-      backup</strong> is available if you want your settings and saved history to survive a lost
-      phone: it is encrypted on your device before upload, so the server holds a blob it cannot
-      read. Authentication and storage for that backup are handled by Supabase (our processor, EU
-      servers, eu-west-2).
+      the cloud, and no account is needed to use the app. An <strong>optional, off-by-default
+      encrypted backup</strong> is available if you want your generator settings to survive a lost
+      phone: it stores <strong>generator settings only</strong> (length, character classes,
+      word-list and passphrase options). Generated passwords and your History are
+      <strong>never</strong> uploaded and are not part of any backup. The backup is encrypted on
+      your device before upload, so the server holds a blob it cannot read.
+    </p>
+    <p>
+      Using that optional backup needs an <strong>optional Cloudy NI account</strong> (email and
+      password). Creating an account is <strong>not required</strong> to use the app. The account's
+      email address is processed for sign-in and for storing the backup by <strong>Supabase</strong>,
+      our processor, on EU servers (eu-west-2).
     </p>
     <p>
       If you choose to use that optional feature, these rules apply:
@@ -177,14 +183,18 @@
         it, and neither can we.</li>
       <li>A forgotten backup password cannot be recovered by us or by anyone else, and the backup
         cannot be decrypted without it. There is no master key, no recovery code and no reset.</li>
-      <li>You may delete the backup account and its encrypted blob at any time &mdash; see the <a
-        href="delete-data.html">data deletion</a> page. Verified deletions are completed within 30
-        days.</li>
+      <li>You may sign out (which stops further backups from this device and clears the session
+        and the encryption key from the app) or delete the Pass Gen cloud backup we store for you
+        at any time &mdash; see the <a href="delete-data.html">data deletion</a> page.</li>
     </ul>
     <p>
-      Deleting the account deletes the stored backup with it. Both routes &mdash; the in-app one
-      and the email one &mdash; are set out on the <a href="delete-data.html">data deletion</a>
-      page.
+      Deleting your cloud backup in the app removes the Pass Gen backup we store and nothing else.
+      It takes effect immediately when that deletion request succeeds, and it signs you out of Pass
+      Gen on that device. Your shared Cloudy NI sign-in remains, and the records of our other Cloudy
+      NI apps are not affected. Removing the shared sign-in itself is not automated: it needs a
+      separate request to <a href="mailto:support@cloudyni.com">support@cloudyni.com</a>, which we
+      carry out by hand within 30 days after we have verified the request. Both routes are set out
+      on the <a href="delete-data.html">data deletion</a> page.
     </p>
     <h2 id="use">Acceptable use and your responsibilities</h2>
     <p>
@@ -265,7 +275,7 @@
     </p>
     <h2 id="changes">Changes to the app and to these terms</h2>
     <p>
-      We may update the app and these terms. This is the current version, dated 30 September 2026.
+      We may update the app and these terms. This is the current version, dated 27 December 2026.
       If we change the terms in a way that matters we will update this page before the change
       takes effect, and continuing to use the app after that means you accept the new version.
     </p>
@@ -299,9 +309,9 @@
       target="_blank">ZC222090</a>.
     </p>
     <p>
-      Email <a href="mailto:support@cloudyni.com">support@cloudyni.com</a> for privacy questions,
-      a purchase problem or a deletion request. We answer data-protection requests within one
-      month and deletion requests within 30 days.
+      Email <a href="mailto:support@cloudyni.com">support@cloudyni.com</a> for privacy
+      questions, a purchase problem or a deletion request. We answer data-protection requests
+      within one month and deletion requests within 30 days of a verified request.
     </p>
     <p>
       Questions about a charge, a receipt or a refund should go to Google Play first, because
