@@ -33,7 +33,7 @@
       <strong>Data controller:</strong> Cloudy NI (sole trader)<br />
       <strong>ICO data protection registration:</strong> <a href="https://ico.org.uk" rel="noopener" target="_blank">ZC222090</a><br />
       <strong>Region:</strong> Northern Ireland, United Kingdom<br />
-      <strong>Last updated:</strong> 27 December 2026<br />
+      <strong>Last updated:</strong> 29 December 2026<br />
       <strong>Contact:</strong> <a href="mailto:support@cloudyni.com">support@cloudyni.com</a><br />
     </p>
     <div class="note">
@@ -41,7 +41,8 @@
         Generated passwords, passphrases and your History are created and kept on your device. We
         cannot read them, and there is no Pass Gen vault on our servers to read them from. Leaving
         the default cloud backup switched off means nothing from this app ever reaches a server of
-        ours.
+        ours. Optional analytics and crash reports are off by default as well: they run only if you
+        switch them on yourself (see <a href="#analytics">Analytics and crash reports</a>).
       </p>
     </div>
     <nav class="toc" aria-label="On this page">
@@ -53,7 +54,7 @@
         <li><a href="#handled">Information the app handles</a></li>
         <li><a href="#cloud">Optional encrypted cloud backup</a></li>
         <li><a href="#ads">Advertising</a></li>
-        <li><a href="#analytics">Analytics, diagnostics and crash reports</a></li>
+        <li><a href="#analytics">Analytics and crash reports (optional)</a></li>
         <li><a href="#purchases">Purchases and subscriptions</a></li>
         <li><a href="#retention">How long we keep things</a></li>
         <li><a href="#rights">Your rights</a></li>
@@ -81,25 +82,52 @@
       to us:
     </p>
     <ul>
-      <li>Generated passwords and passphrases you choose to keep in History.</li>
-      <li>Your generation settings, word lists and theme.</li>
-      <li>The locally cached Premium entitlement for this install.</li>
+      <li><strong>Generated passwords and passphrases you keep in History</strong> &mdash; the most
+        recent entries (10 on the free tier, up to 50 with Premium). History is held on your device
+        in the app's private storage, is excluded from Android's cloud backup and device-to-device
+        transfer, and is never sent to us.</li>
+      <li><strong>Your generation settings</strong> &mdash; mode, password length, which character
+        classes are on, whether look-alike characters are excluded, passphrase word count,
+        separator and capitalisation, and any custom words you type (Premium).</li>
+      <li><strong>Your optional analytics and crash-reporting switches</strong> &mdash; whether you
+        turned either service on; these choices stay on this device and are not backed up.</li>
+      <li><strong>Other app preferences</strong> &mdash; for example your language and first-run
+        choices.</li>
+      <li><strong>The locally cached Premium entitlement</strong> for this install.</li>
     </ul>
+    <p>
+      Android's own device backup is separate from this app: if you have backup or
+      device-to-device transfer switched on, Android may copy your app preferences (such as your
+      generation settings and language) to your Google account, but not your History and not your
+      analytics or crash-reporting switches.
+    </p>
     <p>
       Clearing the app's storage or uninstalling the app deletes all of it at once, without
       contacting us. The <a href="delete-data.html">data deletion</a> page lists the steps.
     </p>
     <h2 id="access">What the app can access</h2>
     <p>
-      The app asks Android for as little as it can. This is the complete list for the app release
-      this policy accompanies:
+      The app, and the Google libraries it uses, ask Android for as little as they can. This is the
+      list for the app release this policy accompanies:
     </p>
     <ul>
-      <li>None — the app requests no dangerous Android permissions</li>
+      <li><strong>Internet access</strong> &mdash; Google AdMob (free-tier ads), Google Play Billing,
+        the optional signed-in cloud backup, and optional analytics or crash reporting when you
+        turn either on.</li>
+      <li><strong>Network and Wi-Fi state</strong> &mdash; used by the advertising library to
+        request and measure ads.</li>
+      <li><strong>Google Play billing</strong> &mdash; so Premium can be bought and its status
+        checked.</li>
+      <li><strong>Advertising ID</strong> &mdash; used for the free tier's ads (see
+        <a href="#ads">Advertising</a>), and possibly read by Google Analytics for Firebase but
+        only if you turn analytics on.</li>
+      <li><strong>Vibrate, wake lock, foreground service and an install-referrer binding</strong>
+        &mdash; declared by the Google advertising libraries so ads can load and be measured.</li>
     </ul>
     <p>
-      An item above is used only while the feature that needs it is running, and nothing beyond
-      this list is accessed by the app.
+      The app requests <strong>no</strong> camera, microphone, location, contacts, photos or
+      storage permission, and no &ldquo;all files&rdquo; access. Pass Gen has no notification
+      feature and does not ask for the Android notification permission.
     </p>
     <h2 id="handled">Information the app handles</h2>
     <p>
@@ -107,13 +135,17 @@
       records, processes or transmits, and where it goes.
     </p>
     <ul>
-      <li><strong>Generated passwords and passphrases, and your saved history.</strong> These are
-        created on your device and stay on your device. They are never transmitted to us and we
-        cannot see them.</li>
-      <li><strong>Settings.</strong> Length, character classes, word-list and separator
-        preferences, theme and the app-lock setting.</li>
-      <li><strong>An optional account email</strong>, only if you create a cloud backup account.</li>
-      <li><strong>Diagnostics and analytics</strong> described in the analytics section below.</li>
+      <li><strong>Generated passwords and passphrases, and your saved History.</strong> Created on
+        your device and kept on your device. They are never transmitted to us and we cannot see
+        them.</li>
+      <li><strong>Settings.</strong> Mode, length, character classes, passphrase options and any
+        custom words you enter &mdash; stored on your device.</li>
+      <li><strong>An optional account email</strong>, only if you create an account for the
+        optional cloud backup.</li>
+      <li><strong>Optional analytics and crash reports</strong> &mdash; only if you switch them on
+        in the app; both are off by default and described in the next section.</li>
+      <li><strong>Purchase status</strong> from Google Play, so Premium can be unlocked and
+        restored.</li>
       <li><strong>Advertising data</strong> processed by Google AdMob on the free tier.</li>
       <li><strong>Correspondence</strong> you send to support.</li>
     </ul>
@@ -176,31 +208,60 @@
       Buying a paid product removes advertising for as long as that product is active; the next
       section explains what we learn from Google Play.
     </p>
-    <h2 id="analytics">Analytics, diagnostics and crash reports</h2>
+    <h2 id="analytics">Analytics and crash reports (optional)</h2>
     <p>
-      The app reports anonymous usage, performance and crash information through the Google
-      services we configure:
+      Pass Gen includes two optional Google Firebase services: <strong>Google Analytics for
+      Firebase</strong> (usage statistics) and <strong>Firebase Crashlytics</strong> (crash
+      reports). <strong>Both are off by default.</strong> They stay off until you switch them on
+      yourself, <strong>separately</strong>, in the app under <em>Settings &rarr; Privacy &amp;
+      Legal</em>:
     </p>
     <ul>
-      <li>Google Analytics for Firebase (anonymous usage analytics)</li>
-      <li>Firebase Crashlytics (crash and error diagnostics)</li>
-      <li>Firebase Performance Monitoring</li>
-      <li>Firebase Remote Config</li>
-      <li>Firebase Cloud Messaging (push notifications)</li>
+      <li><em>Share anonymous usage data</em> turns Google Analytics for Firebase on or off.</li>
+      <li><em>Send crash reports</em> turns Firebase Crashlytics on or off.</li>
     </ul>
     <p>
-      Those reports carry an app-instance identifier rather than your name, and Google handles
-      them for us under <a href="https://firebase.google.com/support/privacy" rel="noopener
-      noreferrer" target="_blank">Firebase privacy and security</a>. They are diagnostic: we use
-      them to find crashes and to see which features are used, not to identify you.
+      Neither service is needed to use Pass Gen. The consent prompt you may see for advertising
+      (Google&rsquo;s UMP prompt) is a <strong>separate choice about ads</strong>: it does not turn
+      analytics or crash reporting on, and changing those switches does not change your
+      advertising choice.
     </p>
     <p>
-      We use Google Analytics for Firebase for anonymous usage analytics, Crashlytics for crash
-      and error reports, Performance Monitoring, Remote Config for feature switches, and Cloud
-      Messaging for push notifications if you allow them. Analytics events describe app behaviour
-      (for example &ldquo;password copied&rdquo;); they never contain a generated password, a
-      passphrase or your History, and they do not identify you by name. You can turn notifications
-      off in Android settings at any time.
+      <strong>What is sent when analytics is on.</strong> Google Analytics for Firebase receives
+      events describing how the app is used: that a password or passphrase was generated (its
+      mode, length, an estimated strength label and entropy figure); that a generated value was
+      copied (the length only); and, if a Google Play purchase or restore reports a problem, a
+      diagnostic event with the billing stage, Google Play&rsquo;s numeric response code and name,
+      the subscription product identifier and a short, truncated error message from Google Play.
+      Analytics also records standard session activity. These events never contain a generated
+      password, a passphrase, your History, or the custom words you type.
+    </p>
+    <p>
+      <strong>What is sent when crash reporting is on.</strong> If the app crashes, Firebase
+      Crashlytics sends Google a crash report: the stack trace and the device and app details
+      Google attaches to it (such as device model, Android version and app version).
+    </p>
+    <p>
+      Both services are provided by Google under <a
+      href="https://firebase.google.com/support/privacy" rel="noopener noreferrer"
+      target="_blank">Firebase privacy and security</a> and the <a
+      href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google
+      Privacy Policy</a>, and the reports carry an app-instance identifier rather than your name.
+      When analytics is on, Google Analytics for Firebase may also read your Android advertising
+      ID; the advertising ID is otherwise used by Google AdMob for the free tier&rsquo;s ads (see
+      <a href="#ads">Advertising</a>).
+    </p>
+    <p>
+      <strong>Turning either switch off</strong> &mdash; or on &mdash; takes effect immediately
+      and stops any further collection for that service. Your choices are kept on this device only:
+      they are not part of the optional cloud backup and are excluded from Android&rsquo;s device
+      backup, so a new phone starts with both off. Reports already sent to Google are held by
+      Google under its terms; the app offers no way to delete them and we do not claim that we
+      can.
+    </p>
+    <p>
+      Pass Gen does not use Firebase Performance Monitoring, Firebase Remote Config or Firebase
+      Cloud Messaging, and the app sends no push notifications.
     </p>
     <h2 id="purchases">Purchases and subscriptions</h2>
     <p>
@@ -244,6 +305,12 @@
       Google keeps purchase records and advertising data under its own policies, as the store and
       as an advertising provider rather than on our behalf.
     </p>
+    <p>
+      Reports sent to Google Analytics for Firebase or Crashlytics &mdash; only when you have
+      switched the service on &mdash; are held by Google, not by us: we keep no copy of them, and
+      switching a service off stops any further collection straight away. We do not state a
+      separate retention period for those reports; Google holds them under its own terms.
+    </p>
     <h2 id="rights">Your rights</h2>
     <p>
       Under UK GDPR you can ask us for a copy of your information, ask us to correct or erase it,
@@ -256,6 +323,11 @@
       you can ask us to delete the cloud backup we hold for it, and the shared Cloudy NI sign-in
       itself, as separate requests: see the <a href="delete-data.html">data deletion</a>
       page.
+    </p>
+    <p>
+      You can withdraw consent to optional analytics or crash reporting at any time by switching
+      the relevant switch off in <em>Settings &rarr; Privacy &amp; Legal</em>. That stops any
+      further collection immediately; it does not delete reports Google has already received.
     </p>
     <p>
       Email <a href="mailto:support@cloudyni.com">support@cloudyni.com</a> for any of these.
@@ -280,7 +352,7 @@
     </p>
     <h2 id="changes">Changes to this policy</h2>
     <p>
-      This page was last updated on 27 December 2026, and it describes the app release it
+      This page was last updated on 29 December 2026, and it describes the app release it
       accompanies. If a change affects what the app collects or where it goes, we update this page
       and the date above before that release ships. If the change is significant we will say so on
       the app's Google Play listing.
