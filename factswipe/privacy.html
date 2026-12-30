@@ -33,14 +33,17 @@
       <strong>Data controller:</strong> Cloudy NI (sole trader)<br />
       <strong>ICO data protection registration:</strong> <a href="https://ico.org.uk" rel="noopener" target="_blank">ZC222090</a><br />
       <strong>Region:</strong> Northern Ireland, United Kingdom<br />
-      <strong>Last updated:</strong> 30 September 2026<br />
-      <strong>Contact:</strong> <a href="mailto:support@cloudyni.com">support@cloudyni.com</a><br />
+      <strong>Last updated:</strong> 30 December 2026<br />
+      <strong>Contact:</strong> <a href="mailto:cloudyclubni@gmail.com">cloudyclubni@gmail.com</a><br />
     </p>
     <div class="note">
       <p>
         We do not sell your data and we do not build an advertising profile of you. There is no
-        account, no cloud backup and no server copy of your progress &mdash; Favourites, scores,
-        streaks and settings exist only on your device, and removing the app removes them.
+        account and no server copy of anything you do &mdash; your favourites, Premium status,
+        daily reading streak and settings exist only on your device, and removing the app removes
+        them. If Android&rsquo;s own backup is switched on, Google may copy the app&rsquo;s
+        preferences to your Google account; we never receive that copy (see
+        <a href="#cloud">Accounts, backup and the switched-off cloud feature</a>).
       </p>
     </div>
     <nav class="toc" aria-label="On this page">
@@ -81,14 +84,29 @@
       to us:
     </p>
     <ul>
-      <li>Saved facts and favourites.</li>
-      <li>Quiz scores, streaks and progress through each deck.</li>
-      <li>App settings, including the chosen theme and sound preference.</li>
-      <li>The locally cached ad-free entitlement for this install.</li>
+      <li><strong>Favourite facts</strong> &mdash; the facts you have saved (a Premium feature).</li>
+      <li><strong>Premium status and ownership-check records</strong> &mdash; a note of whether
+        Premium is switched on, and a short record of recent subscription checks (how many said
+        &ldquo;not subscribed&rdquo; and when) that the app looks at before it turns Premium off.</li>
+      <li><strong>Billing diagnostics</strong> &mdash; the last 50 subscription events, kept on the
+        device so a purchase problem can be copied to support. They hold only technical details:
+        the kind of event, the subscription product name, whether a purchase was pending, bought,
+        restored or cancelled, the price Google Play showed, how many acknowledgement and
+        subscription-check attempts were made, and any error message from Google Play. They do not
+        contain your name, email address, Google account, payment details, device identifiers or
+        advertising ID.</li>
+      <li><strong>Reminder preference</strong> &mdash; whether the optional daily reminder is
+        switched on. The alarm that fires it is held by Android, not by us.</li>
+      <li><strong>Other app preferences</strong> &mdash; your language choice, whether the
+        first-run introduction has been finished, whether you accepted the in-app privacy notice,
+        when the app last offered you Google Play's own review prompt, and your daily reading
+        streak and challenge progress (cards viewed and days active).</li>
     </ul>
     <p>
       Clearing the app's storage or uninstalling the app deletes all of it at once, without
-      contacting us. The <a href="delete-data.html">data deletion</a> page lists the steps.
+      contacting us; the app's own <em>Reset app</em> button in Settings also clears all of it,
+      including the billing diagnostics log and the reminder. The
+      <a href="delete-data.html">data deletion</a> page lists the steps.
     </p>
     <h2 id="access">What the app can access</h2>
     <p>
@@ -96,11 +114,24 @@
       build:
     </p>
     <ul>
-      <li>None — the app requests no dangerous Android permissions</li>
+      <li><strong>Internet access</strong> &mdash; to load the free tier's banner ad and to ask
+        Google Play about a subscription.</li>
+      <li><strong>Notifications</strong> &mdash; requested only when you switch on the optional
+        daily reminder (Android 13 and later). The app does not ask for it at startup.</li>
+      <li><strong>Receive boot completed</strong> &mdash; so a reminder you switched on is set up
+        again after your phone restarts. This is not a permission prompt.</li>
+      <li><strong>Google Play billing</strong> &mdash; added by the Play Billing library so Premium
+        can be bought and its status checked.</li>
+      <li><strong>Network state, wake lock, vibration and foreground service</strong> &mdash;
+        declared by the Google Mobile Ads and Play Billing libraries so an ad or a purchase can
+        load. The app uses them for nothing else.</li>
     </ul>
     <p>
-      An item above is used only while the feature that needs it is running, and nothing beyond
-      this list is accessed by the app.
+      The app requests <strong>no</strong> location, camera, microphone, contacts, photos or
+      storage access, and no &ldquo;all files&rdquo; access. The advertising-ID permission and the
+      Privacy Sandbox ad-services permissions are removed from the published build. The only other
+      entry in the manifest is an internal, signature-only permission AndroidX adds for the
+      app&rsquo;s own broadcasts.
     </p>
     <h2 id="handled">Information the app handles</h2>
     <p>
@@ -108,14 +139,25 @@
       transmits, and where it goes.
     </p>
     <ul>
-      <li><strong>Your progress and favourites.</strong> Saved facts, favourites, quiz scores,
-        streaks and the cards you have already seen are stored on your device so the app can carry
-        on where you left off.</li>
-      <li><strong>Settings.</strong> Theme, sound and notification preferences for the app.</li>
+      <li><strong>Your favourites and progress.</strong> Saved fact IDs (Premium) and your daily
+        reading streak and challenge progress are stored on your device so the app can carry on
+        where you left off.</li>
+      <li><strong>Settings.</strong> Your language choice, the optional daily reminder, whether the
+        first-run introduction has been finished, and whether you accepted the in-app privacy
+        notice.</li>
+      <li><strong>Premium status and ownership checks.</strong> The locally cached entitlement for
+        this install and the short record of recent subscription checks described above.</li>
+      <li><strong>Billing diagnostics.</strong> The on-device log of the last 50 subscription
+        events described above. Nothing reads it except the app's own Settings screen, and it is
+        only shared if you copy it to support yourself.</li>
       <li><strong>Advertising data</strong> processed by Google AdMob on the free tier, in
-        child-directed mode (see the advertising section).</li>
+        child-directed, non-personalised mode (see <a href="#ads">Advertising</a>).</li>
       <li><strong>Correspondence</strong> you send to support.</li>
     </ul>
+    <p>
+      That is everything. There is no account and no analytics of ours, and nothing in this list is
+      sent to us.
+    </p>
     <h2 id="cloud">Accounts, backup and the switched-off cloud feature</h2>
     <p>
       In the build you can download today this app is <strong>local-only</strong>: there is no
@@ -123,6 +165,16 @@
       servers to read, export or delete. The app's code does contain a dormant, optional
       encrypted-backup feature, but it is <strong>switched off and unreachable</strong> in this
       release &mdash; there is no control in the app that can enable it.
+    </p>
+    <p>
+      <strong>Android backup and device transfer.</strong> Separately from anything we do, if
+      Android&rsquo;s own backup or device-to-device transfer is switched on for your phone, Google
+      may copy the app&rsquo;s preferences &mdash; the items listed under
+      <a href="#device">What stays on your device</a> &mdash; into your own Google account, so they
+      can be restored on a new phone. That copy belongs to your Google account: <strong>we do not
+      receive it</strong>, we cannot see it and we cannot read or restore it. The in-app privacy
+      notice acceptance is deliberately left out of the backup, so the notice is shown again on a
+      new device. You can switch Android backup off in your device settings at any time.
     </p>
     <p>
       If we ever ship that feature we will update this policy first, state exactly what a backup
@@ -139,24 +191,25 @@
     <p>
       FactSwipe is made for families and children as well as adults. It is designed so that it can
       be used by a child without an account: <strong>there is no sign-in, no profile, no chat, no
-      user-generated content, no location collection, no contacts access and no in-app purchases
-      that can be triggered by accident</strong> beyond what Google Play itself requires. We do
+      user-generated content, no location collection and no contacts access</strong>. The only
+      thing that can be bought is an optional monthly Premium subscription, bought through Google
+      Play with Play's own confirmation step; without it the free app stays fully usable. We do
       not knowingly collect personal information from children, and because the app has no account
       there is no child profile on our servers. Where advertising is shown it is requested as
       child-directed and non-personalised, and the AdMob content rating limits what can appear. If
       a parent or guardian believes a child has sent us personal information (for example by
-      emailing support), contact <a href="mailto:support@cloudyni.com">support@cloudyni.com</a>
-      and we will delete that correspondence.
+      emailing support), contact <a
+      href="mailto:cloudyclubni@gmail.com">cloudyclubni@gmail.com</a> and we will delete that
+      correspondence.
     </p>
     <h2 id="ads">Advertising</h2>
     <p>
-      The free version shows advertising served by <strong>Google AdMob</strong>. FactSwipe is set
-      up for a young audience, so it flags itself as child-directed: ads are requested in a
-      non-personalised, limited mode, are restricted to content rated for general audiences, and
-      your advertising ID is not used to build an interest profile or to personalise advertising
-      for you. Where the law in your region requires consent, that request is made before ads are
-      served. You can reset or delete your advertising ID in Android settings. Advertising has no
-      access to your saved facts or your progress.
+      The free version shows a single banner ad served by <strong>Google AdMob</strong>. FactSwipe
+      is set up for a young audience, so every ad request is made as child-directed and
+      non-personalised, is limited to content rated for general audiences (G), and does not use
+      your advertising ID &mdash; the advertising-ID permission is not present in the app at all.
+      No full-screen or rewarded ads are shown. Advertising has no access to your saved facts or
+      your progress.
     </p>
     <p>
       Advertising is served and measured by Google and its partners under <a
@@ -180,11 +233,28 @@
       crash reporting service. Nothing about how you use the app leaves your device; there is no
       behavioural profile and no usage log on our side.
     </p>
+    <p>
+      The one exception is the support log described under
+      <a href="#device">What stays on your device</a>: the last 50 billing events are kept on the
+      device so you can copy them to us if a purchase goes wrong. It is not a crash reporter, it is
+      never uploaded, and it is deleted by <em>Reset app</em> or by clearing the app's storage.
+    </p>
+    <p>
+      The app may also ask Google Play to show its own in-app review prompt. Google runs that
+      prompt; the app only remembers on your device when it last asked.
+    </p>
     <h2 id="purchases">Purchases and subscriptions</h2>
     <p>
       Anything you buy in FactSwipe is sold through <strong>Google Play Billing</strong>. Google
       is the merchant of record, so your payment method, billing address and the amount you paid
       are held by Google and never shared with us.
+    </p>
+    <p>
+      The app never receives your payment card details or your Google account details; Google Play
+      tells it only whether the subscription is active. The app checks that when it starts and when
+      you come back to it, and turns Premium off if Play repeatedly reports that the subscription
+      is no longer active. The record of those checks, and the technical billing log, stay on your
+      device (see <a href="#device">What stays on your device</a>).
     </p>
     <p>
       To unlock a paid feature the app asks Google Play whether the product is active. The product
@@ -201,9 +271,10 @@
     </p>
     <h2 id="retention">How long we keep things</h2>
     <p>
-      Facts, favourites, scores and settings stay on your device until you clear the app's storage
-      or uninstall it. Because there is no account and no server copy, we hold nothing to expire.
-      Support correspondence is kept only as long as needed to resolve the query.
+      Facts, favourites, challenge progress, the billing log and settings stay on your device until
+      you reset the app, clear its storage or uninstall it. Because there is no account and no
+      server copy, we hold nothing to expire. Support correspondence is kept only as long as needed
+      to resolve the query.
     </p>
     <p>
       Because this release keeps nothing on our servers, there is no record of yours for us to
@@ -225,8 +296,8 @@
       about you, a request will confirm exactly that in writing.
     </p>
     <p>
-      Email <a href="mailto:support@cloudyni.com">support@cloudyni.com</a> for any of these. We
-      answer within one month and we do not charge for a first request. You can also <a
+      Email <a href="mailto:cloudyclubni@gmail.com">cloudyclubni@gmail.com</a> for any of these.
+      We answer within one month and we do not charge for a first request. You can also <a
       href="https://ico.org.uk/make-a-complaint/" rel="noopener noreferrer" target="_blank">raise
       a complaint with the ICO</a> if you are unhappy with how we have handled your information.
     </p>
@@ -243,10 +314,10 @@
     </p>
     <h2 id="changes">Changes to this policy</h2>
     <p>
-      This page was last updated on 30 September 2026, and it describes the build that was on
-      Google Play on that date. If a change affects what the app collects or where it goes, we
-      update this page and the date above before the change ships. If the change is significant we
-      will say so on the app's Google Play listing.
+      This page was last updated on 30 December 2026, and it describes the FactSwipe app as
+      published on Google Play on that date. If a change affects what the app collects or where it
+      goes, we update this page and the date above before the change ships. If the change is
+      significant we will say so on the app's Google Play listing.
     </p>
     <h2 id="contact">Contact us</h2>
     <p>
@@ -255,9 +326,9 @@
       target="_blank">ZC222090</a>.
     </p>
     <p>
-      Email <a href="mailto:support@cloudyni.com">support@cloudyni.com</a> for privacy questions,
-      a purchase problem or a deletion request. We answer data-protection requests within one
-      month and deletion requests within 30 days.
+      Email <a href="mailto:cloudyclubni@gmail.com">cloudyclubni@gmail.com</a> for privacy
+      questions, a purchase problem or a deletion request. We answer data-protection requests
+      within one month and deletion requests within 30 days.
     </p>
     <p>
       The exact steps for deleting data, and what to send us if you cannot use them, are on the <a
@@ -275,7 +346,7 @@
     <div class="inner footer-grid">
       <div>
         <strong style="color:var(--ink)">FactSwipe</strong><br />
-        Northern Ireland &middot; <a href="mailto:support@cloudyni.com">support@cloudyni.com</a>
+        Northern Ireland &middot; <a href="mailto:cloudyclubni@gmail.com">cloudyclubni@gmail.com</a>
       </div>
       <div class="footer-links">
         <a href="index.html">Home</a>
