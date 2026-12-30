@@ -180,12 +180,14 @@
     </ul>
     <p>
       Deleting your cloud backup in the app removes the Pass Gen backup we store and nothing else.
-      It takes effect immediately when that deletion request succeeds, and it signs you out of
-      Pass Gen on that device. Your shared Cloudy NI sign-in remains, and the records of our other
-      Cloudy NI apps are not affected. Removing the shared sign-in itself is not automated: it
-      needs a separate request to <a href="mailto:support@cloudyni.com">support@cloudyni.com</a>,
-      which we carry out by hand within 30 days after we have verified the request. Both routes are
-      set out on the <a href="delete-data.html">data deletion</a> page.
+      It takes effect immediately when the server deletion succeeds, and it signs you out of
+      Pass Gen on that device, where the local derived encryption key is also deleted; your
+      History and settings on the phone are left as they are. Your shared Cloudy NI sign-in
+      remains, and the records of our other Cloudy NI apps are not affected. Removing the shared
+      sign-in itself is not automated: it needs a separate request to
+      <a href="mailto:support@cloudyni.com">support@cloudyni.com</a>, which we carry out by hand
+      within 30 days after we have verified the request. Both routes are set out on the <a
+      href="delete-data.html">data deletion</a> page.
     </p>
     <h2 id="ads">Advertising</h2>
     <p>
@@ -285,16 +287,18 @@
     <h2 id="retention">How long we keep things</h2>
     <p>
       Everything the app stores stays on your device until you clear its storage or uninstall it.
-      Support email is deleted on request, within 30 days; an open support thread may be kept while
-      your query is still open, for up to 90 days.
+      Support email is deleted on request, within 30 days of a verified deletion request. An
+      ordinary open support thread may be kept while your query is still open, for up to 90 days,
+      but an open thread never extends that 30-day deadline: a verified deletion request is
+      completed within 30 days even if the thread is still open.
     </p>
     <p>
       Your Pass Gen cloud backup is kept while your shared Cloudy NI sign-in is active, unless you
       delete it sooner. Deleting your cloud backup in the app removes the Pass Gen backup only, and
-      takes effect immediately when that deletion request succeeds. A deletion request sent to us by
-      email, including a request to remove the shared sign-in, is carried out by hand within 30 days
-      after we have verified the request. Neither action deletes the records our other Cloudy NI
-      apps hold.
+      takes effect immediately when the server deletion succeeds, deleting the local derived
+      encryption key on that device. A deletion request sent to us by email, including a request to
+      remove the shared sign-in, is carried out by hand within 30 days after we have verified the
+      request. Neither action deletes the records our other Cloudy NI apps hold.
     </p>
     <p>
       Our processor (Supabase) and Google may hold their own backups and logs under their terms. The
